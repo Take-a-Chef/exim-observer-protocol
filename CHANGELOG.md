@@ -29,6 +29,9 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Changed
 
+- Update the pinned Go analysis tools. golangci-lint v2.13.2 cannot read the
+  export data of current Go 1.27 toolchains.
+
 - Move the Go module, repository links and analysis configuration to Take-a-Chef;
   wire bytes and codec APIs are unchanged.
 

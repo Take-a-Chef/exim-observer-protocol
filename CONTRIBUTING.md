@@ -117,9 +117,9 @@ All wire changes must update both codecs and shared fixtures together.
 ## Go analysis (adapted from fsledger)
 
 Install explicitly with `make tools-go` (network access). Versions are pinned in
-`scripts/go-analysis.mk`: golangci-lint v2.13.2, govulncheck v1.7.0 and NilAway
-v0.0.0-20260802165852-32ec3a0e8a41, matching fsledger. Local analysis was verified
-with Go 1.27.1. Modules require Go 1.27.0 and CI selects the 1.27.x series.
+`scripts/go-analysis.mk`: golangci-lint v2.16.0, govulncheck v1.11.0 and NilAway
+v0.0.0-20261222061312-32403d729244, matching the agent. Local analysis was verified
+with Go 1.27.5. Modules require Go 1.27.0 and CI selects the 1.27.x series.
 Binaries live in ignored `.tools/bin`; ordinary builds never install tools.
 
 - `make lint-go`: verify versions/configuration and run golangci-lint, including
