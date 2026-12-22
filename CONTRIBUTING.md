@@ -21,7 +21,7 @@ Required tools:
 | cppcheck                     | CI distro version (2.13+); local 2.20 also checked         |
 | Python                       | 3.10+ with PyYAML 6.0.3                                    |
 | Node.js / npm                | Node 22+; CI 24                                            |
-| Prettier / markdownlint-cli2 | package-lock.json pins 3.9.9 / 0.23.3                      |
+| Prettier / markdownlint-cli2 | package-lock.json pins 3.10.3 / 0.25.0                     |
 | yamllint                     | 1.35+; CI distro version                                   |
 
 Install system compilers, clang-tidy, cppcheck, Python venv support, yamllint,
@@ -119,7 +119,7 @@ All wire changes must update both codecs and shared fixtures together.
 Install explicitly with `make tools-go` (network access). Versions are pinned in
 `scripts/go-analysis.mk`: golangci-lint v2.16.0, govulncheck v1.11.0 and NilAway
 v0.0.0-20261222061312-32403d729244, matching the agent. Local analysis was verified
-with Go 1.27.5. Modules require Go 1.27.0 and CI selects the 1.27.x series.
+with Go 1.27.5. CI reads the required version from `go.mod`.
 Binaries live in ignored `.tools/bin`; ordinary builds never install tools.
 
 - `make lint-go`: verify versions/configuration and run golangci-lint, including
@@ -141,8 +141,7 @@ are documented at their call sites. Generated registries retain generator format
 
 ## Go 1.27 workflow
 
-The go.mod minimum is 1.27.0; the agent workspace uses the same minimum. CI
-selects Go 1.27.x, allowing patch upgrades within that series. Locally the normal
+The module and the agent workspace require at least Go 1.27.5. Locally the normal
 commands default to GOTOOLCHAIN=local so an old compiler fails explicitly rather
 than downloading another toolchain during an offline build.
 
