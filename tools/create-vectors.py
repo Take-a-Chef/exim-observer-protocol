@@ -118,3 +118,10 @@ for i, command in enumerate(['stats','envelope','diagnostics','move','add-recipi
     save('control-'+command,frame(768+i,request+args))
     save('control-'+command+'-response',frame(1024+i,request+([(19,txt(payload))] if i<15 else operation)))
     save('control-'+command+'-missing',frame(768+i,args),5)
+
+audit = 'kind=delivered\nsender=ana@example.org\nrecipient="Dos Nombres"@example.org\nsmtp=250\n'
+save('audit-delivery', frame(273, native+[(28,txt(audit))],7))
+for case,value in [('duplicate','kind=failed\n'),('unknown','body=test\n'),('missing-lf','host=mx'),('cr','host=mx\r\n'),('overlong','recipient='+'a'*321+'\n')]:
+    save('audit-'+case,frame(273,native+[(28,txt(audit+value))],7),5)
+save('audit-no-kind',frame(273,native+[(28,txt('sender=<>\n'))],7),5)
+save('audit-local-long',frame(1537,[(11,u64(1)),(16,txt('msg:delivery')),(28,txt('kind=delivered\nsender='+'a'*300+'\nrecipient='+'b'*300+'\n'))]))
