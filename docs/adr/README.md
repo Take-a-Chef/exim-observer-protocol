@@ -13,3 +13,4 @@ An accepted draft decision is not a claim of stable protocol compatibility.
 
 - [Local observations and durable event identity](0006-local-observations.md)
 - [Bounded control operations](0007-control.md)
+- [Operational extensions](0008-operations.md)

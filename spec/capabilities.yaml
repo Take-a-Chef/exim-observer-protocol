@@ -35,3 +35,21 @@ capabilities:
     name: CONTROL_V1
   - id: 17
     name: RETRY
+  - id: 18
+    name: EVENT_DETAILS
+  - id: 19
+    name: DURABLE_EVENTS
+  - id: 20
+    name: NAMED_QUEUE
+  - id: 21
+    name: QUEUE_STATS
+  - id: 22
+    name: ENVELOPE
+  - id: 23
+    name: DIAGNOSTICS
+  - id: 24
+    name: MOVE
+  - id: 25
+    name: ADD_RECIPIENT
+  - id: 26
+    name: EDIT_SENDER

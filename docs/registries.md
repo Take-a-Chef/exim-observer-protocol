@@ -31,6 +31,10 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 21  | CURSOR           |
 | 22  | FROZEN           |
 | 23  | BODY_SIZE        |
+| 24  | QUEUE_NAME       |
+| 25  | DETAILS          |
+| 26  | ARGUMENT         |
+| 27  | ACK_SEQUENCE     |
 
 ## Messages
 
@@ -64,6 +68,21 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 1034 | MESSAGE_GET_BODY_RESPONSE       |
 | 779  | MESSAGE_GET_LOG                 |
 | 1035 | MESSAGE_GET_LOG_RESPONSE        |
+| 4    | EVENT_ACK                       |
+| 780  | QUEUE_STATS                     |
+| 1036 | QUEUE_STATS_RESPONSE            |
+| 781  | MESSAGE_ENVELOPE                |
+| 1037 | MESSAGE_ENVELOPE_RESPONSE       |
+| 782  | DIAGNOSTICS                     |
+| 1038 | DIAGNOSTICS_RESPONSE            |
+| 783  | MESSAGE_MOVE                    |
+| 1039 | MESSAGE_MOVE_RESPONSE           |
+| 784  | MESSAGE_ADD_RECIPIENT           |
+| 1040 | MESSAGE_ADD_RECIPIENT_RESPONSE  |
+| 785  | MESSAGE_EDIT_SENDER             |
+| 1041 | MESSAGE_EDIT_SENDER_RESPONSE    |
+| 786  | MESSAGE_BOUNCE                  |
+| 1042 | MESSAGE_BOUNCE_RESPONSE         |
 
 ## Events
 
@@ -102,6 +121,13 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 9   | MESSAGE_GET_HEADERS    |
 | 10  | MESSAGE_GET_BODY       |
 | 11  | MESSAGE_GET_LOG        |
+| 12  | QUEUE_STATS            |
+| 13  | MESSAGE_ENVELOPE       |
+| 14  | DIAGNOSTICS            |
+| 15  | MESSAGE_MOVE           |
+| 16  | MESSAGE_ADD_RECIPIENT  |
+| 17  | MESSAGE_EDIT_SENDER    |
+| 18  | MESSAGE_BOUNCE         |
 
 ## Capabilities
 
@@ -125,6 +151,15 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 15  | NATIVE_EVENTS   |
 | 16  | CONTROL_V1      |
 | 17  | RETRY           |
+| 18  | EVENT_DETAILS   |
+| 19  | DURABLE_EVENTS  |
+| 20  | NAMED_QUEUE     |
+| 21  | QUEUE_STATS     |
+| 22  | ENVELOPE        |
+| 23  | DIAGNOSTICS     |
+| 24  | MOVE            |
+| 25  | ADD_RECIPIENT   |
+| 26  | EDIT_SENDER     |
 
 ## Errors
 

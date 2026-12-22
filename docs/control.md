@@ -51,3 +51,5 @@ Keep records for the entire replay lifetime. Check permissions on every request.
 Freeze and thaw change queue state. Remove deletes the queued message.
 Retry requests an ordinary attempt subject to native rules. Force requests an
 attempt overriding retry timing. Neither guarantees recipient delivery.
+
+[Operational extensions](adr/0008-operations.md) add commands 12–18 with request base 0x0300 and response base 0x0400.

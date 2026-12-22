@@ -32,3 +32,24 @@ commands:
   - id: 11
     name: MESSAGE_GET_LOG
     status: implemented
+  - id: 12
+    name: QUEUE_STATS
+    status: implemented
+  - id: 13
+    name: MESSAGE_ENVELOPE
+    status: implemented
+  - id: 14
+    name: DIAGNOSTICS
+    status: implemented
+  - id: 15
+    name: MESSAGE_MOVE
+    status: implemented
+  - id: 16
+    name: MESSAGE_ADD_RECIPIENT
+    status: implemented
+  - id: 17
+    name: MESSAGE_EDIT_SENDER
+    status: implemented
+  - id: 18
+    name: MESSAGE_BOUNCE
+    status: implemented

@@ -14,7 +14,35 @@ const (
 // RequiredCapabilities returns the complete gate for a validated event or
 // command request. Local submissions have no place on a negotiated link.
 func RequiredCapabilities(f Frame) (uint64, error) {
+	caps, err := baseCapabilities(f)
+	if err != nil {
+		return 0, err
+	}
+	if f.Find(FieldQueueName) != nil {
+		caps |= CapNamedQueue
+	}
+	if f.Find(FieldDetails) != nil {
+		caps |= CapEventDetails
+	}
+	return caps, nil
+}
+
+func baseCapabilities(f Frame) (uint64, error) {
 	switch f.Type {
+	case MsgQueueStats:
+		return CapControlV1 | CapQueueStats, nil
+	case MsgMessageEnvelope:
+		return CapControlV1 | CapEnvelope, nil
+	case MsgDiagnostics:
+		return CapControlV1 | CapDiagnostics, nil
+	case MsgMessageMove:
+		return CapControlV1 | CapQueueControl | CapMove, nil
+	case MsgMessageEditSender:
+		return CapControlV1 | CapQueueControl | CapEditSender, nil
+	case MsgMessageAddRecipient:
+		return CapControlV1 | CapQueueControl | CapAddRecipient, nil
+	case MsgMessageBounce:
+		return CapControlV1 | CapQueueControl | CapBounce, nil
 	case MsgMessageAccepted, MsgNativeEvent:
 		caps := CapEvents
 		if f.Type == MsgNativeEvent {

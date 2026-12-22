@@ -95,3 +95,24 @@ func TestEventGates(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestOperationGates(t *testing.T) {
+	for name, caps := range map[string]uint64{
+		"stats": CapQueueStats, "diagnostics": CapDiagnostics, "envelope": CapEnvelope,
+		"edit-sender": CapQueueControl | CapEditSender, "add-recipient": CapQueueControl | CapAddRecipient,
+		"move": CapQueueControl | CapMove, "bounce": CapQueueControl | CapBounce,
+	} {
+		req := controlFixture(t, "control-"+name)
+		if gate, err := RequiredCapabilities(req); err != nil || gate != CapControlV1|caps {
+			t.Fatal(name, gate, err)
+		}
+		if err := CheckResponse(req, controlFixture(t, "control-"+name+"-response")); err != nil {
+			t.Fatal(name, err)
+		}
+	}
+	for name, caps := range map[string]uint64{"native-details": CapEvents | CapNativeEvents | CapEventDetails, "named-count": CapQueueCount | CapNamedQueue} {
+		if gate, err := RequiredCapabilities(controlFixture(t, name)); err != nil || gate != caps {
+			t.Fatal(name, gate, err)
+		}
+	}
+}

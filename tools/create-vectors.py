@@ -103,3 +103,18 @@ save('control-eof', frame(0x40a, request + [(19, '')]))
 save('control-invalid-token', frame(0x206, request + target + [(20, txt('F'*32))]), 5)
 save('control-invalid-flag', frame(0x403, request + [(22, '02'), (23, u64(0))]), 5)
 save('control-zero-limit', frame(0x201, request + [(18, u64(0))]), 5)
+
+save('event-ack',frame(4,[(6,txt('mx-1')),(27,u64(7))]))
+save('event-ack-zero',frame(4,[(6,txt('mx-1')),(27,u64(0))]),5)
+save('native-details',frame(273,native+[(25,txt('recipient=1 bytes=180'))],7))
+save('oversize-details',frame(273,native+[(25,txt('x'*321))],7),5)
+save('named-count',frame(514,request+[(24,txt('slow'))]))
+save('bad-queue',frame(514,request+[(24,txt('a/b'))]),5)
+for i, command in enumerate(['stats','envelope','diagnostics','move','add-recipient','edit-sender','bounce'],12):
+    args = [] if i in (12,14) else target if i==13 else target+operation
+    if 15<=i<=17:
+        args += [(26,txt('slow' if i==15 else 'a@example.test'))]
+    payload = '123\ns@example.test\n0a@example.test\n' if i==13 else '{}'
+    save('control-'+command,frame(768+i,request+args))
+    save('control-'+command+'-response',frame(1024+i,request+([(19,txt(payload))] if i<15 else operation)))
+    save('control-'+command+'-missing',frame(768+i,args),5)

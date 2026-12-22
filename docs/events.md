@@ -32,3 +32,5 @@ Sequence gaps permit loss detection but do not prove permanent loss. These
 semantics support future WAL acknowledgement and replay control messages; this
 draft has no acknowledgement/replay request message and promises neither
 exactly-once delivery nor an event delivery transport.
+
+[Durable events](adr/0008-operations.md) allow an explicit acknowledgement after negotiation.

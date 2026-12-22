@@ -58,6 +58,14 @@ const (
 	FieldFrozen = 22
 	// FieldBodySize is the FIELD_BODY_SIZE registry value.
 	FieldBodySize = 23
+	// FieldQueueName is the FIELD_QUEUE_NAME registry value.
+	FieldQueueName = 24
+	// FieldDetails is the FIELD_DETAILS registry value.
+	FieldDetails = 25
+	// FieldArgument is the FIELD_ARGUMENT registry value.
+	FieldArgument = 26
+	// FieldAckSequence is the FIELD_ACK_SEQUENCE registry value.
+	FieldAckSequence = 27
 	// MsgHello is the MSG_HELLO registry value.
 	MsgHello = 1
 	// MsgHelloAck is the MSG_HELLO_ACK registry value.
@@ -114,6 +122,36 @@ const (
 	MsgMessageGetLog = 779
 	// MsgMessageGetLogResponse is the MSG_MESSAGE_GET_LOG_RESPONSE registry value.
 	MsgMessageGetLogResponse = 1035
+	// MsgEventAck is the MSG_EVENT_ACK registry value.
+	MsgEventAck = 4
+	// MsgQueueStats is the MSG_QUEUE_STATS registry value.
+	MsgQueueStats = 780
+	// MsgQueueStatsResponse is the MSG_QUEUE_STATS_RESPONSE registry value.
+	MsgQueueStatsResponse = 1036
+	// MsgMessageEnvelope is the MSG_MESSAGE_ENVELOPE registry value.
+	MsgMessageEnvelope = 781
+	// MsgMessageEnvelopeResponse is the MSG_MESSAGE_ENVELOPE_RESPONSE registry value.
+	MsgMessageEnvelopeResponse = 1037
+	// MsgDiagnostics is the MSG_DIAGNOSTICS registry value.
+	MsgDiagnostics = 782
+	// MsgDiagnosticsResponse is the MSG_DIAGNOSTICS_RESPONSE registry value.
+	MsgDiagnosticsResponse = 1038
+	// MsgMessageMove is the MSG_MESSAGE_MOVE registry value.
+	MsgMessageMove = 783
+	// MsgMessageMoveResponse is the MSG_MESSAGE_MOVE_RESPONSE registry value.
+	MsgMessageMoveResponse = 1039
+	// MsgMessageAddRecipient is the MSG_MESSAGE_ADD_RECIPIENT registry value.
+	MsgMessageAddRecipient = 784
+	// MsgMessageAddRecipientResponse is the MSG_MESSAGE_ADD_RECIPIENT_RESPONSE registry value.
+	MsgMessageAddRecipientResponse = 1040
+	// MsgMessageEditSender is the MSG_MESSAGE_EDIT_SENDER registry value.
+	MsgMessageEditSender = 785
+	// MsgMessageEditSenderResponse is the MSG_MESSAGE_EDIT_SENDER_RESPONSE registry value.
+	MsgMessageEditSenderResponse = 1041
+	// MsgMessageBounce is the MSG_MESSAGE_BOUNCE registry value.
+	MsgMessageBounce = 786
+	// MsgMessageBounceResponse is the MSG_MESSAGE_BOUNCE_RESPONSE registry value.
+	MsgMessageBounceResponse = 1042
 	// EventMessageReceived is the EVENT_MESSAGE_RECEIVED registry value.
 	EventMessageReceived = 1
 	// EventMessageAccepted is the EVENT_MESSAGE_ACCEPTED registry value.
@@ -170,6 +208,20 @@ const (
 	CommandMessageGetBody = 10
 	// CommandMessageGetLog is the COMMAND_MESSAGE_GET_LOG registry value.
 	CommandMessageGetLog = 11
+	// CommandQueueStats is the COMMAND_QUEUE_STATS registry value.
+	CommandQueueStats = 12
+	// CommandMessageEnvelope is the COMMAND_MESSAGE_ENVELOPE registry value.
+	CommandMessageEnvelope = 13
+	// CommandDiagnostics is the COMMAND_DIAGNOSTICS registry value.
+	CommandDiagnostics = 14
+	// CommandMessageMove is the COMMAND_MESSAGE_MOVE registry value.
+	CommandMessageMove = 15
+	// CommandMessageAddRecipient is the COMMAND_MESSAGE_ADD_RECIPIENT registry value.
+	CommandMessageAddRecipient = 16
+	// CommandMessageEditSender is the COMMAND_MESSAGE_EDIT_SENDER registry value.
+	CommandMessageEditSender = 17
+	// CommandMessageBounce is the COMMAND_MESSAGE_BOUNCE registry value.
+	CommandMessageBounce = 18
 	// CapEvents is the CAP_EVENTS registry value.
 	CapEvents uint64 = 1
 	// CapTracking is the CAP_TRACKING registry value.
@@ -206,6 +258,24 @@ const (
 	CapControlV1 uint64 = 65536
 	// CapRetry is the CAP_RETRY registry value.
 	CapRetry uint64 = 131072
+	// CapEventDetails is the CAP_EVENT_DETAILS registry value.
+	CapEventDetails uint64 = 262144
+	// CapDurableEvents is the CAP_DURABLE_EVENTS registry value.
+	CapDurableEvents uint64 = 524288
+	// CapNamedQueue is the CAP_NAMED_QUEUE registry value.
+	CapNamedQueue uint64 = 1048576
+	// CapQueueStats is the CAP_QUEUE_STATS registry value.
+	CapQueueStats uint64 = 2097152
+	// CapEnvelope is the CAP_ENVELOPE registry value.
+	CapEnvelope uint64 = 4194304
+	// CapDiagnostics is the CAP_DIAGNOSTICS registry value.
+	CapDiagnostics uint64 = 8388608
+	// CapMove is the CAP_MOVE registry value.
+	CapMove uint64 = 16777216
+	// CapAddRecipient is the CAP_ADD_RECIPIENT registry value.
+	CapAddRecipient uint64 = 33554432
+	// CapEditSender is the CAP_EDIT_SENDER registry value.
+	CapEditSender uint64 = 67108864
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.
@@ -258,34 +328,53 @@ var fieldRules = map[uint16]fieldRule{
 	21: {23, 3},
 	22: {1, 8},
 	23: {8, 1},
+	24: {32, 3},
+	25: {320, 4},
+	26: {320, 4},
+	27: {8, 2},
 }
 var messageRules = map[uint16]messageRule{
 	1:    {22, 22},
 	2:    {24, 24},
 	3:    {8192, 24608},
-	258:  {3392, 36288},
-	514:  {32, 32},
+	258:  {3392, 33590720},
+	514:  {32, 16777248},
 	1026: {4128, 4128},
-	273:  {68672, 69056},
-	1537: {67584, 67968},
-	513:  {262176, 2359328},
+	273:  {68672, 33623488},
+	1537: {67584, 33622400},
+	513:  {262176, 19136544},
 	1025: {524320, 2621472},
-	515:  {288, 288},
+	515:  {288, 16777504},
 	1027: {12582944, 12582944},
-	516:  {1048864, 1048864},
+	516:  {1048864, 17826080},
 	1028: {1048608, 1048608},
-	517:  {1048864, 1048864},
+	517:  {1048864, 17826080},
 	1029: {1048608, 1048608},
-	518:  {1048864, 1048864},
+	518:  {1048864, 17826080},
 	1030: {1048608, 1048608},
-	519:  {1048864, 1048864},
+	519:  {1048864, 17826080},
 	1031: {1048608, 1048608},
-	520:  {1048864, 1048864},
+	520:  {1048864, 17826080},
 	1032: {1048608, 1048608},
-	777:  {393504, 393504},
+	777:  {393504, 17170720},
 	1033: {524320, 524320},
-	778:  {393504, 393504},
+	778:  {393504, 17170720},
 	1034: {524320, 524320},
-	779:  {393504, 393504},
+	779:  {393504, 17170720},
 	1035: {524320, 524320},
+	4:    {134217792, 134217792},
+	780:  {32, 16777248},
+	1036: {524320, 524320},
+	781:  {288, 16777504},
+	1037: {524320, 524320},
+	782:  {32, 16777248},
+	1038: {524320, 524320},
+	783:  {68157728, 84934944},
+	1039: {1048608, 1048608},
+	784:  {68157728, 84934944},
+	1040: {1048608, 1048608},
+	785:  {68157728, 84934944},
+	1041: {1048608, 1048608},
+	786:  {1048864, 17826080},
+	1042: {1048608, 1048608},
 }

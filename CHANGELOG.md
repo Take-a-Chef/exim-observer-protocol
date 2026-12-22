@@ -6,6 +6,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Added
 
+- Negotiate queue statistics, diagnostics, envelope operations, event attributes and durable receipt.
+
 - Add Go capability and response checks for the 0.1 agent. Correct the draft list cursor to precede the returned page.
 
 - Define CONTROL_V1 queue, inspection and mutation schemas with shared C and Go vectors.
