@@ -155,3 +155,19 @@ toolchain; these are not all features first introduced in 1.27.
 
 Tool installation stays separate from the runtime module: `make tools-go` installs
 pinned development binaries, preserving dependency-free protocol/runtime packages.
+
+## Pinned revisions
+
+The plugin and the agent record the reviewed commit of each sibling. Commit in
+the order protocol, plugin, agent. After committing a sibling, run this from the
+checkout that depends on it:
+
+```sh
+python3 ../exim-observer-protocol/tools/pin-siblings.py --check
+python3 ../exim-observer-protocol/tools/pin-siblings.py
+```
+
+`--check` reports stale pins and fails without writing. The plain command updates
+the lock files, tracked links to the old revision and `go.mod`. It refuses a sibling
+with uncommitted changes or one that does not contain the pinned commit. Review
+the listed commits and run the checks before committing the result.

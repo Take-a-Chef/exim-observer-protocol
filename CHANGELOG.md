@@ -6,6 +6,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Added
 
+- Add `tools/pin-siblings.py` to update or check the revisions pinned by the plugin and the agent.
+
 - Add opt-in QUEUE_PENDING snapshots for private queue auditing.
 
 - Negotiate queue statistics, diagnostics, envelope operations, event attributes and durable receipt.
