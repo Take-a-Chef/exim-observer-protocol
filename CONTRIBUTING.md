@@ -77,6 +77,11 @@ cppcheck suppresses missing system headers only; it retains warning/style/perfor
 portability findings. Failures are not swallowed. Formatter and linter exceptions
 need a reason alongside their use.
 
+Run `make lint-docs` in a Git checkout to check tracked Markdown links and
+heading anchors, fenced shell examples, Python and shell syntax, and JSON
+alongside Markdown and YAML linting. The shared `tools/check-content.py`
+uses Git, Python and the POSIX shell without executing examples.
+
 ## Protocol change process
 
 Before editing bytes, document the problem, compatible migration, allocation bounds,
