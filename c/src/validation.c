@@ -204,6 +204,9 @@ uint16_t exob_validate(const exob_frame *frame) {
     }
     if (frame->type == EXOB_MSG_HELLO) {
         const uint8_t *a = frame->fields[0].value, *b = frame->fields[1].value;
+        if (a == NULL || b == NULL) {
+            return EXOB_ERROR_INVALID_REQUEST;
+        }
         exob_range range = {{a[0], a[1]}, {b[0], b[1]}};
         if (!valid_range(range)) {
             return EXOB_ERROR_INVALID_REQUEST;

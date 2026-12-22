@@ -18,6 +18,20 @@ int main(void) {
     }
     f.field_count = EXOB_MAX_FIELDS + 1;
     assert(exob_validate(&f) == EXOB_ERROR_INVALID_FRAME);
+    const uint8_t offered[8] = {0};
+    f.type = EXOB_MSG_HELLO;
+    f.field_count = 3;
+    f.fields[0] = (exob_field){EXOB_FIELD_MIN_VERSION, 2, code};
+    f.fields[1] = (exob_field){EXOB_FIELD_MAX_VERSION, 2, code};
+    f.fields[2] = (exob_field){EXOB_FIELD_CAPABILITIES, sizeof(offered), offered};
+    assert(exob_validate(&f) == EXOB_ERROR_OK);
+    for (unsigned i = 0; i < 2; ++i) {
+        exob_frame invalid = f;
+        invalid.fields[i].value = NULL;
+        assert(exob_validate(&invalid) == EXOB_ERROR_INVALID_FRAME);
+        invalid.fields[i].length = 0;
+        assert(exob_validate(&invalid) == EXOB_ERROR_INVALID_REQUEST);
+    }
     exob_range r = {{0, 1}, {0, 1}};
     uint64_t caps = 0;
     assert(exob_negotiate(r, r, 0, 0, NULL, &caps) == EXOB_ERROR_INVALID_REQUEST);
