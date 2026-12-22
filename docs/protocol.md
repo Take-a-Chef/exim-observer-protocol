@@ -160,3 +160,17 @@ no failure category. Unknown errors must remain visible.
 
 These names describe evidence for the failed operation. A sender policy
 check in a separate acceptance record does not establish a rejection cause.
+
+## Private message correlation
+
+With AUDIT_EVENTS and EVENT_DETAILS, an accepted message may include
+`mid_sha256` in details. It is the lowercase hexadecimal SHA-256 digest of
+the exact bytes between the angle brackets of the Message-ID, excluding
+the brackets. Omit it for missing or malformed IDs. It is a private search
+hint, never a deduplication key or evidence of delivery. Multiple messages
+can share an ID. Keep server_id and exim_id separate for every hop.
+
+Use the original recipient index when available, preserving aliases and
+separate destinations. A final message event does not imply delivery to
+all recipients. Sequence numbers are scoped to a producer, so unrelated
+messages can appear between consecutive events for one recipient.
