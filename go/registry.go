@@ -44,6 +44,20 @@ const (
 	FieldSender = 15
 	// FieldNativeName is the FIELD_NATIVE_NAME registry value.
 	FieldNativeName = 16
+	// FieldOffset is the FIELD_OFFSET registry value.
+	FieldOffset = 17
+	// FieldLimit is the FIELD_LIMIT registry value.
+	FieldLimit = 18
+	// FieldData is the FIELD_DATA registry value.
+	FieldData = 19
+	// FieldOperationID is the FIELD_OPERATION_ID registry value.
+	FieldOperationID = 20
+	// FieldCursor is the FIELD_CURSOR registry value.
+	FieldCursor = 21
+	// FieldFrozen is the FIELD_FROZEN registry value.
+	FieldFrozen = 22
+	// FieldBodySize is the FIELD_BODY_SIZE registry value.
+	FieldBodySize = 23
 	// MsgHello is the MSG_HELLO registry value.
 	MsgHello = 1
 	// MsgHelloAck is the MSG_HELLO_ACK registry value.
@@ -60,6 +74,46 @@ const (
 	MsgNativeEvent = 273
 	// MsgLocalObservation is the MSG_LOCAL_OBSERVATION registry value.
 	MsgLocalObservation = 1537
+	// MsgQueueList is the MSG_QUEUE_LIST registry value.
+	MsgQueueList = 513
+	// MsgQueueListResponse is the MSG_QUEUE_LIST_RESPONSE registry value.
+	MsgQueueListResponse = 1025
+	// MsgQueueGet is the MSG_QUEUE_GET registry value.
+	MsgQueueGet = 515
+	// MsgQueueGetResponse is the MSG_QUEUE_GET_RESPONSE registry value.
+	MsgQueueGetResponse = 1027
+	// MsgMessageFreeze is the MSG_MESSAGE_FREEZE registry value.
+	MsgMessageFreeze = 516
+	// MsgMessageFreezeResponse is the MSG_MESSAGE_FREEZE_RESPONSE registry value.
+	MsgMessageFreezeResponse = 1028
+	// MsgMessageThaw is the MSG_MESSAGE_THAW registry value.
+	MsgMessageThaw = 517
+	// MsgMessageThawResponse is the MSG_MESSAGE_THAW_RESPONSE registry value.
+	MsgMessageThawResponse = 1029
+	// MsgMessageRemove is the MSG_MESSAGE_REMOVE registry value.
+	MsgMessageRemove = 518
+	// MsgMessageRemoveResponse is the MSG_MESSAGE_REMOVE_RESPONSE registry value.
+	MsgMessageRemoveResponse = 1030
+	// MsgMessageRetry is the MSG_MESSAGE_RETRY registry value.
+	MsgMessageRetry = 519
+	// MsgMessageRetryResponse is the MSG_MESSAGE_RETRY_RESPONSE registry value.
+	MsgMessageRetryResponse = 1031
+	// MsgMessageForceDelivery is the MSG_MESSAGE_FORCE_DELIVERY registry value.
+	MsgMessageForceDelivery = 520
+	// MsgMessageForceDeliveryResponse is the MSG_MESSAGE_FORCE_DELIVERY_RESPONSE registry value.
+	MsgMessageForceDeliveryResponse = 1032
+	// MsgMessageGetHeaders is the MSG_MESSAGE_GET_HEADERS registry value.
+	MsgMessageGetHeaders = 777
+	// MsgMessageGetHeadersResponse is the MSG_MESSAGE_GET_HEADERS_RESPONSE registry value.
+	MsgMessageGetHeadersResponse = 1033
+	// MsgMessageGetBody is the MSG_MESSAGE_GET_BODY registry value.
+	MsgMessageGetBody = 778
+	// MsgMessageGetBodyResponse is the MSG_MESSAGE_GET_BODY_RESPONSE registry value.
+	MsgMessageGetBodyResponse = 1034
+	// MsgMessageGetLog is the MSG_MESSAGE_GET_LOG registry value.
+	MsgMessageGetLog = 779
+	// MsgMessageGetLogResponse is the MSG_MESSAGE_GET_LOG_RESPONSE registry value.
+	MsgMessageGetLogResponse = 1035
 	// EventMessageReceived is the EVENT_MESSAGE_RECEIVED registry value.
 	EventMessageReceived = 1
 	// EventMessageAccepted is the EVENT_MESSAGE_ACCEPTED registry value.
@@ -148,6 +202,10 @@ const (
 	CapQueueCount uint64 = 16384
 	// CapNativeEvents is the CAP_NATIVE_EVENTS registry value.
 	CapNativeEvents uint64 = 32768
+	// CapControlV1 is the CAP_CONTROL_V1 registry value.
+	CapControlV1 uint64 = 65536
+	// CapRetry is the CAP_RETRY registry value.
+	CapRetry uint64 = 131072
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.
@@ -193,6 +251,13 @@ var fieldRules = map[uint16]fieldRule{
 	14: {1024, 4},
 	15: {320, 4},
 	16: {64, 3},
+	17: {8, 1},
+	18: {8, 2},
+	19: {32768, 6},
+	20: {32, 7},
+	21: {23, 3},
+	22: {1, 8},
+	23: {8, 1},
 }
 var messageRules = map[uint16]messageRule{
 	1:    {22, 22},
@@ -203,4 +268,24 @@ var messageRules = map[uint16]messageRule{
 	1026: {4128, 4128},
 	273:  {68672, 69056},
 	1537: {67584, 67968},
+	513:  {262176, 2359328},
+	1025: {524320, 2621472},
+	515:  {288, 288},
+	1027: {12582944, 12582944},
+	516:  {1048864, 1048864},
+	1028: {1048608, 1048608},
+	517:  {1048864, 1048864},
+	1029: {1048608, 1048608},
+	518:  {1048864, 1048864},
+	1030: {1048608, 1048608},
+	519:  {1048864, 1048864},
+	1031: {1048608, 1048608},
+	520:  {1048864, 1048864},
+	1032: {1048608, 1048608},
+	777:  {393504, 393504},
+	1033: {524320, 524320},
+	778:  {393504, 393504},
+	1034: {524320, 524320},
+	779:  {393504, 393504},
+	1035: {524320, 524320},
 }

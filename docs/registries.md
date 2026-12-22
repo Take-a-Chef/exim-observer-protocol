@@ -24,19 +24,46 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 14  | ERROR_TEXT       |
 | 15  | SENDER           |
 | 16  | NATIVE_NAME      |
+| 17  | OFFSET           |
+| 18  | LIMIT            |
+| 19  | DATA             |
+| 20  | OPERATION_ID     |
+| 21  | CURSOR           |
+| 22  | FROZEN           |
+| 23  | BODY_SIZE        |
 
 ## Messages
 
-| ID   | Name                 |
-| ---- | -------------------- |
-| 1    | HELLO                |
-| 2    | HELLO_ACK            |
-| 3    | ERROR                |
-| 258  | MESSAGE_ACCEPTED     |
-| 514  | QUEUE_COUNT          |
-| 1026 | QUEUE_COUNT_RESPONSE |
-| 273  | NATIVE_EVENT         |
-| 1537 | LOCAL_OBSERVATION    |
+| ID   | Name                            |
+| ---- | ------------------------------- |
+| 1    | HELLO                           |
+| 2    | HELLO_ACK                       |
+| 3    | ERROR                           |
+| 258  | MESSAGE_ACCEPTED                |
+| 514  | QUEUE_COUNT                     |
+| 1026 | QUEUE_COUNT_RESPONSE            |
+| 273  | NATIVE_EVENT                    |
+| 1537 | LOCAL_OBSERVATION               |
+| 513  | QUEUE_LIST                      |
+| 1025 | QUEUE_LIST_RESPONSE             |
+| 515  | QUEUE_GET                       |
+| 1027 | QUEUE_GET_RESPONSE              |
+| 516  | MESSAGE_FREEZE                  |
+| 1028 | MESSAGE_FREEZE_RESPONSE         |
+| 517  | MESSAGE_THAW                    |
+| 1029 | MESSAGE_THAW_RESPONSE           |
+| 518  | MESSAGE_REMOVE                  |
+| 1030 | MESSAGE_REMOVE_RESPONSE         |
+| 519  | MESSAGE_RETRY                   |
+| 1031 | MESSAGE_RETRY_RESPONSE          |
+| 520  | MESSAGE_FORCE_DELIVERY          |
+| 1032 | MESSAGE_FORCE_DELIVERY_RESPONSE |
+| 777  | MESSAGE_GET_HEADERS             |
+| 1033 | MESSAGE_GET_HEADERS_RESPONSE    |
+| 778  | MESSAGE_GET_BODY                |
+| 1034 | MESSAGE_GET_BODY_RESPONSE       |
+| 779  | MESSAGE_GET_LOG                 |
+| 1035 | MESSAGE_GET_LOG_RESPONSE        |
 
 ## Events
 
@@ -96,6 +123,8 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 13  | ENGAGEMENT      |
 | 14  | QUEUE_COUNT     |
 | 15  | NATIVE_EVENTS   |
+| 16  | CONTROL_V1      |
+| 17  | RETRY           |
 
 ## Errors
 

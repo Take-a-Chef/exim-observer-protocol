@@ -3,7 +3,7 @@
 Capabilities are a big-endian uint64 bitmap. Bit positions 0–15 are registered
 in `spec/capabilities.yaml`: events, tracking, queue-list, queue-control,
 message-headers, message-body, message-log, force-delivery, freeze, thaw, remove,
-bounce, dsn, engagement, and queue-count. NATIVE_EVENTS is bit 15. Bits 16–63 are reserved for additions.
+bounce, dsn, engagement, and queue-count. NATIVE_EVENTS is bit 15. CONTROL_V1 and RETRY occupy bits 16 and 17. Bits 18–63 are reserved for additions.
 Unknown bits are retained; they never authorize unknown behavior. A peer MUST
 advertise only functionality it implements and is willing to expose.
 
@@ -47,10 +47,8 @@ own bootstrap compatibility story.
 An endpoint sending or accepting an operation without its gate returns
 UNSUPPORTED_CAPABILITY when a valid request can be correlated. A capability is
 necessary but never sufficient for authorization. Tracking does not imply events;
-queue-control does not imply freeze, thaw, remove, or force-delivery. Future
-mutations will require queue-control plus their individual operation bit.
-Inspection bits and engagement/bounce/DSN bits do not enable reserved messages in
-this draft. Capability updates and heartbeat messages are reserved, not implemented.
+queue-control does not imply freeze, thaw, remove, or force-delivery. See [control](control.md) for all command gates.
+Engagement, bounce, DSN, capability updates and heartbeat remain reserved.
 
 `Negotiate` / `exob_negotiate` return the raw intersection, including shared unknown
 bits, and do not validate an ACK or authorize operations. This separation keeps

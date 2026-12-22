@@ -31,3 +31,7 @@ capabilities:
     name: QUEUE_COUNT
   - id: 15
     name: NATIVE_EVENTS
+  - id: 16
+    name: CONTROL_V1
+  - id: 17
+    name: RETRY

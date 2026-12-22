@@ -36,6 +36,20 @@ func validField(v []byte, r fieldRule) bool {
 	case 5:
 		return len(v) == 2 && binary.BigEndian.Uint16(v) > uint16(ErrorOK) &&
 			binary.BigEndian.Uint16(v) <= uint16(ErrorTemporaryError)
+	case 6:
+		return true
+	case 7:
+		if len(v) != 32 {
+			return false
+		}
+		for _, c := range v {
+			if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
+				return false
+			}
+		}
+		return true
+	case 8:
+		return len(v) == 1 && v[0] <= 1
 	}
 	return false
 }

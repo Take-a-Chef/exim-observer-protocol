@@ -36,6 +36,12 @@ known; unknown optional tags follow the framing extension rule.
 The [observation extension](adr/0006-local-observations.md) defines
 NATIVE_EVENT, LOCAL_OBSERVATION and tag 16. The 0x0600 namespace is local only.
 
+The [control extension](control.md) specifies commands 1–11 and their responses.
+Tags 17 (offset), 18 (nonzero limit) and 23 (body_size) are uint64. Tag 19 (data)
+contains 0–32768 arbitrary bytes. Tag 20 (operation_id) contains exactly 32
+lowercase ASCII hex digits. Tag 21 (cursor) is a 1–23 byte identifier. Tag 22
+(frozen) is a single byte, 0 or 1.
+
 ## Fields
 
 | Tag | Name             | Wire type        | Constraint                                       |

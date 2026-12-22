@@ -78,3 +78,28 @@ save('sequenced-observation', frame(0x601, observation, 7), 5)
 save('native-event', frame(0x111, native, 7))
 save('native-no-sequence', frame(0x111, native), 5)
 save('native-no-name', frame(0x111, native[:-1], 7), 5)
+
+request = [(5, u64(1))]
+target = [(8, txt('1abcDE-00000000001-aB02'))]
+operation = [(20, txt('01ab' * 8))]
+for i, command in enumerate(['list', 'count', 'get', 'freeze', 'thaw', 'remove', 'retry',
+                             'force', 'headers', 'body', 'log'], 1):
+    if i == 2:
+        continue
+    if i == 1:
+        args = [(18, u64(3)), (21, txt('1abcDE-000001-XY'))]
+        result = [(19, target[0][1] + '0a'), (21, target[0][1])]
+    elif i == 3:
+        args, result = target, [(22, '01'), (23, u64(5))]
+    elif i <= 8:
+        args, result = target + operation, operation
+    else:
+        args, result = target + [(17, u64(0)), (18, u64(3))], [(19, 'ff000a')]
+    kind = (0x200 if i <= 8 else 0x300) + i
+    save('control-' + command, frame(kind, request + args))
+    save('control-' + command + '-response', frame(0x400 + i, request + result))
+    save('control-' + command + '-incomplete', frame(kind, request), 5)
+save('control-eof', frame(0x40a, request + [(19, '')]))
+save('control-invalid-token', frame(0x206, request + target + [(20, txt('F'*32))]), 5)
+save('control-invalid-flag', frame(0x403, request + [(22, '02'), (23, u64(0))]), 5)
+save('control-zero-limit', frame(0x201, request + [(18, u64(0))]), 5)

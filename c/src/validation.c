@@ -84,6 +84,19 @@ static bool valid_field(const exob_field *f, const struct field_rule *r) {
     case 5:
         return f->length == 2 && exob_read_uint(f->value, 2) > EXOB_ERROR_OK &&
                exob_read_uint(f->value, 2) <= EXOB_ERROR_TEMPORARY_ERROR;
+    case 6:
+        return true;
+    case 7:
+        if (f->length != 32)
+            return false;
+        for (size_t i = 0; i < f->length; ++i) {
+            uint8_t c = f->value[i];
+            if (!(c >= '0' && c <= '9') && !(c >= 'a' && c <= 'f'))
+                return false;
+        }
+        return true;
+    case 8:
+        return f->length == 1 && f->value[0] <= 1;
     default:
         return false;
     }
