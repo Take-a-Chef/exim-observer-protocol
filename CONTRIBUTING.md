@@ -86,7 +86,7 @@ uses Git, Python and the POSIX shell without executing examples.
 
 Before editing bytes, document the problem, compatible migration, allocation bounds,
 unknown-data behavior, and numeric allocation. Add an ADR when changing foundations.
-Update spec, documentation, and the C implementation together. Add a semantic golden pair, negative
+Update spec, documentation, and both codecs together. Add a semantic golden pair, negative
 cases, round trips, and compatibility evidence. Generate constants with
 `make generate`; never hand-edit generated files. Keep stable vectors immutable.
 

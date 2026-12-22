@@ -11,7 +11,7 @@ semantics. Implementations MUST apply both. [Framing](framing.md) defines every 
 | 0x0000–0x00ff | Handshake, errors, future capability updates; 0 is invalid |
 | 0x0100–0x01ff | Events; event ID plus 0x0100                               |
 | 0x0200–0x02ff | Queue commands; command IDs 1–8 plus 0x0200                |
-| 0x0300–0x03ff | Inspection; command IDs 9–11 plus 0x0300                   |
+| 0x0300–0x03ff | Inspection and extended commands; IDs 9–19 plus 0x0300     |
 | 0x0400–0x04ff | Responses; command ID plus 0x0400                          |
 | 0x0500–0x05ff | Reserved heartbeat/status                                  |
 | 0x0600–0xffff | Reserved                                                   |
@@ -24,43 +24,53 @@ NOT be sent or accepted as implemented messages. Published IDs are never reused.
 Field names refer to the table below. All fields not listed are forbidden if
 known; unknown optional tags follow the framing extension rule.
 
-| Type                 | ID     | Required fields                         | Optional fields        | Sequence |
-| -------------------- | ------ | --------------------------------------- | ---------------------- | -------- |
-| HELLO                | 0x0001 | min_version, max_version, capabilities  | none                   | 0        |
-| HELLO_ACK            | 0x0002 | selected_version, capabilities          | none                   | 0        |
-| ERROR                | 0x0003 | error_code                              | request_id, error_text | 0        |
-| MESSAGE_ACCEPTED     | 0x0102 | server_id, exim_id, event_id, timestamp | tracking_id, sender    | nonzero  |
-| QUEUE_COUNT          | 0x0202 | request_id                              | none                   | 0        |
-| QUEUE_COUNT_RESPONSE | 0x0402 | request_id, queue_count                 | none                   | 0        |
+| Type                 | ID     | Required fields                         | Optional fields                     | Sequence |
+| -------------------- | ------ | --------------------------------------- | ----------------------------------- | -------- |
+| HELLO                | 0x0001 | min_version, max_version, capabilities  | none                                | 0        |
+| HELLO_ACK            | 0x0002 | selected_version, capabilities          | none                                | 0        |
+| ERROR                | 0x0003 | error_code                              | request_id, error_text              | 0        |
+| MESSAGE_ACCEPTED     | 0x0102 | server_id, exim_id, event_id, timestamp | tracking_id, sender, details, audit | nonzero  |
+| QUEUE_COUNT          | 0x0202 | request_id                              | none                                | 0        |
+| QUEUE_COUNT_RESPONSE | 0x0402 | request_id, queue_count                 | none                                | 0        |
 
 The [observation extension](adr/0006-local-observations.md) defines
 NATIVE_EVENT, LOCAL_OBSERVATION and tag 16. The 0x0600 namespace is local only.
-
-The [control extension](control.md) specifies commands 1–11 and their responses.
-Tags 17 (offset), 18 (nonzero limit) and 23 (body_size) are uint64. Tag 19 (data)
-contains 0–32768 arbitrary bytes. Tag 20 (operation_id) contains exactly 32
-lowercase ASCII hex digits. Tag 21 (cursor) is a 1–23 byte identifier. Tag 22
-(frozen) is a single byte, 0 or 1.
+The [control extension](control.md) specifies commands 1–11 and 19 with their
+responses. The [operational extensions](adr/0008-operations.md) specify commands
+12–18 and EVENT_ACK (0x0004). The [registry](registries.md) lists every ID.
 
 ## Fields
 
-| Tag | Name             | Wire type        | Constraint                                       |
-| --- | ---------------- | ---------------- | ------------------------------------------------ |
-| 1   | min_version      | 2 uint8          | major, minor                                     |
-| 2   | max_version      | 2 uint8          | same major as min; max minor >= min minor        |
-| 3   | selected_version | 2 uint8          | must be within both advertised ranges            |
-| 4   | capabilities     | uint64           | independent capability bits                      |
-| 5   | request_id       | uint64           | nonzero; scoped to connection                    |
-| 6   | server_id        | UTF-8 identifier | 1–64 bytes                                       |
-| 7   | tracking_id      | UTF-8 identifier | 1–128 bytes                                      |
-| 8   | exim_id          | UTF-8 identifier | 1–64 bytes                                       |
-| 9   | recipient_id     | UTF-8 identifier | 1–128 bytes; reserved, currently forbidden       |
-| 10  | event_id         | UTF-8 identifier | 1–128 bytes                                      |
-| 11  | timestamp        | uint64           | microseconds since Unix epoch, UTC; zero allowed |
-| 12  | queue_count      | uint64           | zero allowed                                     |
-| 13  | error_code       | uint16           | registered non-OK error code                     |
-| 14  | error_text       | UTF-8 text       | 0–1024 bytes                                     |
-| 15  | sender           | UTF-8 text       | 0–320 bytes; empty denotes null reverse path     |
+| Tag | Name             | Wire type        | Constraint                                                      |
+| --- | ---------------- | ---------------- | --------------------------------------------------------------- |
+| 1   | min_version      | 2 uint8          | major, minor                                                    |
+| 2   | max_version      | 2 uint8          | same major as min; max minor >= min minor                       |
+| 3   | selected_version | 2 uint8          | must be within both advertised ranges                           |
+| 4   | capabilities     | uint64           | independent capability bits                                     |
+| 5   | request_id       | uint64           | nonzero; scoped to connection                                   |
+| 6   | server_id        | UTF-8 identifier | 1–64 bytes                                                      |
+| 7   | tracking_id      | UTF-8 identifier | 1–128 bytes                                                     |
+| 8   | exim_id          | UTF-8 identifier | 1–64 bytes                                                      |
+| 9   | recipient_id     | UTF-8 identifier | 1–128 bytes; reserved, currently forbidden                      |
+| 10  | event_id         | UTF-8 identifier | 1–128 bytes                                                     |
+| 11  | timestamp        | uint64           | microseconds since Unix epoch, UTC; zero allowed                |
+| 12  | queue_count      | uint64           | zero allowed                                                    |
+| 13  | error_code       | uint16           | registered non-OK error code                                    |
+| 14  | error_text       | UTF-8 text       | 0–1024 bytes                                                    |
+| 15  | sender           | UTF-8 text       | 0–320 bytes; empty denotes null reverse path                    |
+| 16  | native_name      | UTF-8 identifier | 1–64 bytes                                                      |
+| 17  | offset           | uint64           | zero-based byte offset                                          |
+| 18  | limit            | uint64           | nonzero                                                         |
+| 19  | data             | bytes            | 0–32768 arbitrary bytes                                         |
+| 20  | operation_id     | ASCII hex        | exactly 32 lowercase digits                                     |
+| 21  | cursor           | UTF-8 identifier | 1–23 bytes                                                      |
+| 22  | frozen           | uint8            | 0 or 1                                                          |
+| 23  | body_size        | uint64           | zero allowed                                                    |
+| 24  | queue_name       | UTF-8 identifier | 1–32 bytes                                                      |
+| 25  | details          | UTF-8 text       | 0–320 bytes; space-separated key=value tokens                   |
+| 26  | argument         | UTF-8 text       | 0–320 bytes; destination queue or address                       |
+| 27  | ack_sequence     | uint64           | nonzero                                                         |
+| 28  | audit            | UTF-8 text       | 1–4096 bytes; see [private audit events](#private-audit-events) |
 
 All lengths are encoded byte lengths, not Unicode code points. Identifiers use
 the ASCII subset `[A-Za-z0-9._:@+-]`; this makes exact byte comparison portable.

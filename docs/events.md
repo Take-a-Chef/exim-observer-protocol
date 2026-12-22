@@ -28,9 +28,8 @@ is a protocol violation. A replay uses the original frame values, including time
 Out-of-order arrival can occur during replay; do not discard every sequence below
 the largest seen. Track received identities or contiguous durable watermarks.
 
-Sequence gaps permit loss detection but do not prove permanent loss. These
-semantics support future WAL acknowledgement and replay control messages; this
-draft has no acknowledgement/replay request message and promises neither
-exactly-once delivery nor an event delivery transport.
-
-[Durable events](adr/0008-operations.md) allow an explicit acknowledgement after negotiation.
+Sequence gaps permit loss detection but do not prove permanent loss.
+[Durable events](adr/0008-operations.md) add an explicit EVENT_ACK per record
+after negotiation, so a producer can replay unacknowledged records. This draft
+has no replay request message and promises neither exactly-once delivery nor an
+event delivery transport.

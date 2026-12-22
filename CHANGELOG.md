@@ -52,6 +52,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Fixed
 
+- Document tags 16–28, commands 12–19 and capability bits 27–28 in the normative pages.
+
 - Reject successful Go inspection replies when the request exceeds 32768 bytes, even for short replies.
 
 ### Security

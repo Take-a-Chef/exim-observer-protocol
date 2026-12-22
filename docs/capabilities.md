@@ -3,7 +3,8 @@
 Capabilities are a big-endian uint64 bitmap. Bit positions 0–15 are registered
 in `spec/capabilities.yaml`: events, tracking, queue-list, queue-control,
 message-headers, message-body, message-log, force-delivery, freeze, thaw, remove,
-bounce, dsn, engagement, and queue-count. NATIVE_EVENTS is bit 15. CONTROL_V1 and RETRY occupy bits 16 and 17. Bits 27–63 are reserved for additions.
+bounce, dsn, engagement, and queue-count. NATIVE_EVENTS is bit 15. CONTROL_V1 and RETRY occupy bits 16 and 17, the operational extensions bits 18–26, AUDIT_EVENTS bit 27
+and QUEUE_PENDING bit 28. Bits 29–63 are reserved for additions.
 Unknown bits are retained; they never authorize unknown behavior. A peer MUST
 advertise only functionality it implements and is willing to expose.
 
@@ -54,4 +55,6 @@ Engagement, DSN, capability updates and heartbeat remain reserved.
 bits, and do not validate an ACK or authorize operations. This separation keeps
 the protocol foundation independent of agent/server session implementations.
 
-See [operational extensions](adr/0008-operations.md) for bits 18–26.
+See [operational extensions](adr/0008-operations.md) for bits 18–26,
+[private audit events](protocol.md#private-audit-events) for bit 27 and the
+[private queue snapshot](control.md#private-queue-snapshot) for bit 28.
