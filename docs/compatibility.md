@@ -30,3 +30,9 @@ malformed fixtures, compatibility tests, and changelog together. Stable versione
 vectors are append-only. CI checks generated content without mutating the tree.
 
 Native events require explicit negotiation of bit 15. Local submissions stay off agent links. Legacy MESSAGE_ACCEPTED bytes are unchanged.
+
+The Go helpers RequiredCapabilities and CheckResponse use the existing 0.1
+registries. They add no wire fields. CheckResponse verifies the operation,
+request and operation IDs, page ordering, cursors and inspection response size.
+It returns a correlated ERROR as a Code. Apply negotiation and peer checks
+separately. The draft list fixture now starts before the first returned ID.

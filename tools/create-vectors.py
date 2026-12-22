@@ -87,7 +87,7 @@ for i, command in enumerate(['list', 'count', 'get', 'freeze', 'thaw', 'remove',
     if i == 2:
         continue
     if i == 1:
-        args = [(18, u64(3)), (21, txt('1abcDE-000001-XY'))]
+        args = [(18, u64(3)), (21, txt('1abcDD-000001-XY'))]
         result = [(19, target[0][1] + '0a'), (21, target[0][1])]
     elif i == 3:
         args, result = target, [(22, '01'), (23, u64(5))]

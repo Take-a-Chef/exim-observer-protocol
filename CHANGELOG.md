@@ -6,6 +6,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Added
 
+- Add Go capability and response checks for the 0.1 agent. Correct the draft list cursor to precede the returned page.
+
 - Define CONTROL_V1 queue, inspection and mutation schemas with shared C and Go vectors.
 
 - Gate native events on bit 15 and specify local producer submissions. Existing event bytes are unchanged.

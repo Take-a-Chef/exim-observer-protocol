@@ -1,0 +1,97 @@
+package protocol
+
+import (
+	"errors"
+	"os"
+	"testing"
+)
+
+func controlFixture(t *testing.T, name string) Frame {
+	t.Helper()
+	//nolint:gosec // Names come from the fixed fixture table below.
+	b, err := os.ReadFile("../testdata/valid/draft01-" + name + ".bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := Decode(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func TestCommandContracts(t *testing.T) {
+	for name, gate := range map[string]uint64{
+		"queue-count": CapQueueCount, "control-list": CapControlV1 | CapQueueList, "control-get": CapControlV1 | CapQueueList,
+		"control-headers": CapControlV1 | CapMessageHeaders, "control-body": CapControlV1 | CapMessageBody,
+		"control-log": CapControlV1 | CapMessageLog, "control-freeze": CapControlV1 | CapQueueControl | CapFreeze,
+		"control-thaw": CapControlV1 | CapQueueControl | CapThaw, "control-remove": CapControlV1 | CapQueueControl | CapRemove,
+		"control-retry": CapControlV1 | CapQueueControl | CapRetry, "control-force": CapControlV1 | CapQueueControl | CapForceDelivery,
+	} {
+		t.Run(name, func(t *testing.T) {
+			req := controlFixture(t, name)
+			resp := controlFixture(t, name+"-response")
+			if got, err := RequiredCapabilities(req); err != nil || got != gate {
+				t.Fatal(got, err)
+			}
+			if err := CheckResponse(req, resp); err != nil {
+				t.Fatal(err)
+			}
+			resp.Fields[0].Value[0]++
+			if !errors.Is(CheckResponse(req, resp), ErrorInvalidRequest) {
+				t.Fatal("accepted wrong request ID")
+			}
+		})
+	}
+}
+
+func TestResponseConflicts(t *testing.T) {
+	for _, name := range []string{"control-remove", "control-list", "control-log"} {
+		req := controlFixture(t, name)
+		resp := controlFixture(t, name+"-response")
+		switch name {
+		case "control-remove":
+			resp.Fields[1].Value[0] = 'a'
+		case "control-list":
+			resp.Fields[2].Value[0] = 'Z'
+		case "control-log":
+			req.Fields[3].Value[7] = 1
+		}
+		if !errors.Is(CheckResponse(req, resp), ErrorInvalidRequest) {
+			t.Fatal(name)
+		}
+	}
+	if !errors.Is(
+		CheckResponse(controlFixture(t, "queue-count"), controlFixture(t, "error")),
+		ErrorUnsupportedVersion,
+	) {
+		t.Fatal("wrong code")
+	}
+	if !errors.Is(
+		CheckResponse(controlFixture(t, "control-body"), controlFixture(t, "control-log-response")),
+		ErrorInvalidRequest,
+	) {
+		t.Fatal("wrong type")
+	}
+}
+
+func TestEventGates(t *testing.T) {
+	f := controlFixture(t, "message-accepted")
+	if got, err := RequiredCapabilities(f); err != nil || got != CapEvents|CapTracking {
+		t.Fatal(got, err)
+	}
+	if got, err := RequiredCapabilities(
+		controlFixture(t, "native-event"),
+	); err != nil ||
+		got != CapEvents|CapNativeEvents {
+		t.Fatal(got, err)
+	}
+	if _, err := RequiredCapabilities(
+		controlFixture(t, "local-observation"),
+	); !errors.Is(
+		err,
+		ErrorUnsupportedMessage,
+	) {
+		t.Fatal(err)
+	}
+}
