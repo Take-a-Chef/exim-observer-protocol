@@ -125,3 +125,9 @@ for case,value in [('duplicate','kind=failed\n'),('unknown','body=test\n'),('mis
     save('audit-'+case,frame(273,native+[(28,txt(audit+value))],7),5)
 save('audit-no-kind',frame(273,native+[(28,txt('sender=<>\n'))],7),5)
 save('audit-local-long',frame(1537,[(11,u64(1)),(16,txt('msg:delivery')),(28,txt('kind=delivered\nsender='+'a'*300+'\nrecipient='+'b'*300+'\n'))]))
+
+pending = [(19, txt('123\ns@example.test\n0a@example.test\n')), (22, '00'), (23, u64(6))]
+save('control-pending', frame(787, request + target))
+save('control-pending-response', frame(1043, request + pending))
+save('control-pending-missing', frame(787, request), 5)
+save('control-pending-incomplete', frame(1043, request + pending[:-1]), 5)

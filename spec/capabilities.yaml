@@ -55,3 +55,5 @@ capabilities:
     name: EDIT_SENDER
   - id: 27
     name: AUDIT_EVENTS
+  - id: 28
+    name: QUEUE_PENDING

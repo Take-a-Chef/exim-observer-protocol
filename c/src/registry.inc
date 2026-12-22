@@ -51,4 +51,6 @@ static const struct message_rule message_rules[] = {
     {1041u, UINT32_C(1048608), UINT32_C(1048608)},
     {786u, UINT32_C(1048864), UINT32_C(17826080)},
     {1042u, UINT32_C(1048608), UINT32_C(1048608)},
+    {787u, UINT32_C(288), UINT32_C(16777504)},
+    {1043u, UINT32_C(13107232), UINT32_C(13107232)},
 };

@@ -84,6 +84,8 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 1041 | MESSAGE_EDIT_SENDER_RESPONSE    |
 | 786  | MESSAGE_BOUNCE                  |
 | 1042 | MESSAGE_BOUNCE_RESPONSE         |
+| 787  | QUEUE_PENDING                   |
+| 1043 | QUEUE_PENDING_RESPONSE          |
 
 ## Events
 
@@ -129,6 +131,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 16  | MESSAGE_ADD_RECIPIENT  |
 | 17  | MESSAGE_EDIT_SENDER    |
 | 18  | MESSAGE_BOUNCE         |
+| 19  | QUEUE_PENDING          |
 
 ## Capabilities
 
@@ -162,6 +165,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 25  | ADD_RECIPIENT   |
 | 26  | EDIT_SENDER     |
 | 27  | AUDIT_EVENTS    |
+| 28  | QUEUE_PENDING   |
 
 ## Errors
 

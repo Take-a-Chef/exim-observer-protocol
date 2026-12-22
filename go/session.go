@@ -32,6 +32,8 @@ func RequiredCapabilities(f Frame) (uint64, error) {
 
 func baseCapabilities(f Frame) (uint64, error) {
 	switch f.Type {
+	case MsgQueuePending:
+		return CapControlV1 | CapQueuePending, nil
 	case MsgQueueStats:
 		return CapControlV1 | CapQueueStats, nil
 	case MsgMessageEnvelope:

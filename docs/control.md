@@ -59,3 +59,18 @@ Retry requests an ordinary attempt subject to native rules. Force requests an
 attempt overriding retry timing. Neither guarantees recipient delivery.
 
 [Operational extensions](adr/0008-operations.md) add commands 12–18 with request base 0x0300 and response base 0x0400.
+
+## Private queue snapshot
+
+QUEUE_PENDING (command 19) requires CONTROL_V1 and QUEUE_PENDING (bit 28).
+Request one exim_id and optionally queue_name with NAMED_QUEUE. A successful
+response includes data, frozen and body_size. Use the same LF-terminated UTF-8
+format as MESSAGE_ENVELOPE, restricted to pending original recipients. The
+first line is the reception time in Unix seconds, the second is the envelope
+sender (empty for a null reverse path), and each remaining line starts with
+0 followed by the pending address. An empty recipient list is valid. Omit
+completed recipients. Never send message content or a truncated record.
+Return MESSAGE_BUSY for a pending journal and TEMPORARY_ERROR on overflow.
+This capability requires private queue and envelope audit authorization at
+the producer. It grants no header, body, log or mutation access. Peers that
+do not negotiate it continue to use existing commands.

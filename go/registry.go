@@ -154,6 +154,10 @@ const (
 	MsgMessageBounce = 786
 	// MsgMessageBounceResponse is the MSG_MESSAGE_BOUNCE_RESPONSE registry value.
 	MsgMessageBounceResponse = 1042
+	// MsgQueuePending is the MSG_QUEUE_PENDING registry value.
+	MsgQueuePending = 787
+	// MsgQueuePendingResponse is the MSG_QUEUE_PENDING_RESPONSE registry value.
+	MsgQueuePendingResponse = 1043
 	// EventMessageReceived is the EVENT_MESSAGE_RECEIVED registry value.
 	EventMessageReceived = 1
 	// EventMessageAccepted is the EVENT_MESSAGE_ACCEPTED registry value.
@@ -224,6 +228,8 @@ const (
 	CommandMessageEditSender = 17
 	// CommandMessageBounce is the COMMAND_MESSAGE_BOUNCE registry value.
 	CommandMessageBounce = 18
+	// CommandQueuePending is the COMMAND_QUEUE_PENDING registry value.
+	CommandQueuePending = 19
 	// CapEvents is the CAP_EVENTS registry value.
 	CapEvents uint64 = 1
 	// CapTracking is the CAP_TRACKING registry value.
@@ -280,6 +286,8 @@ const (
 	CapEditSender uint64 = 67108864
 	// CapAuditEvents is the CAP_AUDIT_EVENTS registry value.
 	CapAuditEvents uint64 = 134217728
+	// CapQueuePending is the CAP_QUEUE_PENDING registry value.
+	CapQueuePending uint64 = 268435456
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.
@@ -382,4 +390,6 @@ var messageRules = map[uint16]messageRule{
 	1041: {1048608, 1048608},
 	786:  {1048864, 17826080},
 	1042: {1048608, 1048608},
+	787:  {288, 16777504},
+	1043: {13107232, 13107232},
 }

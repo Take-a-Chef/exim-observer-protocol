@@ -99,7 +99,8 @@ func TestEventGates(t *testing.T) {
 
 func TestOperationGates(t *testing.T) {
 	for name, caps := range map[string]uint64{
-		"stats": CapQueueStats, "diagnostics": CapDiagnostics, "envelope": CapEnvelope,
+		"pending": CapQueuePending,
+		"stats":   CapQueueStats, "diagnostics": CapDiagnostics, "envelope": CapEnvelope,
 		"edit-sender": CapQueueControl | CapEditSender, "add-recipient": CapQueueControl | CapAddRecipient,
 		"move": CapQueueControl | CapMove, "bounce": CapQueueControl | CapBounce,
 	} {
