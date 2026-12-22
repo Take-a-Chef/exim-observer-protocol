@@ -52,7 +52,7 @@ func Validate(f Frame) error {
 	if !ok {
 		return ErrorUnsupportedMessage
 	}
-	if (f.Type == MsgMessageAccepted) != (f.Sequence != 0) {
+	if (f.Type == MsgMessageAccepted || f.Type == MsgNativeEvent) != (f.Sequence != 0) {
 		return ErrorInvalidRequest
 	}
 	var seen uint32
@@ -79,6 +79,9 @@ func Validate(f Frame) error {
 			return ErrorInvalidRequest
 		}
 		seen |= bit
+	}
+	if f.Type == MsgLocalObservation && size+HeaderSize > 512 {
+		return ErrorInvalidFrame
 	}
 	if seen&rule.required != rule.required {
 		return ErrorInvalidRequest

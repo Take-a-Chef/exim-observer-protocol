@@ -10,3 +10,5 @@ Accepted decisions for experimental draft 0.1:
 
 New decisions should record context, decision, alternatives, and consequences.
 An accepted draft decision is not a claim of stable protocol compatibility.
+
+- [Local observations and durable event identity](0006-local-observations.md)

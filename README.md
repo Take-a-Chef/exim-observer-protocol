@@ -19,7 +19,7 @@ big-endian encodings; native structure layouts are never transmitted.
 
 The first milestone implements framing, HELLO, HELLO_ACK, ERROR,
 MESSAGE_ACCEPTED, QUEUE_COUNT, QUEUE_COUNT_RESPONSE, and pure version/capability
-negotiation. Future events and commands have reserved identifiers only.
+negotiation. The [observation extension](docs/adr/0006-local-observations.md) adds native events and local submissions. Other future events and commands have reserved identifiers only.
 It contains no Exim event detection, queue execution, database, agent/server,
 HTTP, WebUI, or Prometheus implementation.
 

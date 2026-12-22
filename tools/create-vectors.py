@@ -69,3 +69,12 @@ f=frame(1,[(1,'0001'),(2,'0001'),(4,u64(1)),(100,'61'*(65536-28))]); save('maxim
 f=frame(1,[(1,'0001'),(2,'0001'),(4,u64(1)),(100,'61'*(65537-28))]); save('one-over-maximum',f,1)
 cases=[{'name':'overlap','a':[1,0,1,2],'b':[1,1,1,4],'a_caps':9,'b_caps':3,'selected':[1,2],'caps':1,'error':0}, {'name':'no-major-overlap','a':[1,0,1,1],'b':[2,0,2,1],'a_caps':1,'b_caps':1,'selected':[0,0],'caps':0,'error':2}, {'name':'no-minor-overlap','a':[1,0,1,1],'b':[1,2,1,4],'a_caps':1,'b_caps':1,'selected':[0,0],'caps':0,'error':2}, {'name':'reversed','a':[1,2,1,0],'b':[1,0,1,4],'a_caps':0,'b_caps':0,'selected':[0,0],'caps':0,'error':2}, {'name':'mixed-major-range','a':[0,1,1,0],'b':[1,0,1,4],'a_caps':0,'b_caps':0,'selected':[0,0],'caps':0,'error':2}, {'name':'no-capabilities','a':[0,1,0,1],'b':[0,1,0,1],'a_caps':1,'b_caps':2,'selected':[0,1],'caps':0,'error':0}]
 (ROOT/'testdata/compatibility/negotiation.json').write_text(json.dumps(cases,indent=2)+'\n')
+
+observation = [(8, txt('1abc-000001-XY')), (11, u64(42)), (16, txt('msg:delivery'))]
+native = [(6, txt('mx-1')), (10, txt('event-7')), *observation[1:]]
+save('local-observation', frame(0x601, observation))
+save('oversize-observation', frame(0x601, observation + [(100, '61'*500)]), 1)
+save('sequenced-observation', frame(0x601, observation, 7), 5)
+save('native-event', frame(0x111, native, 7))
+save('native-no-sequence', frame(0x111, native), 5)
+save('native-no-name', frame(0x111, native[:-1], 7), 5)

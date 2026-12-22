@@ -47,3 +47,6 @@ events:
   - id: 16
     name: CLICK
     status: reserved
+  - id: 17
+    name: NATIVE_EVENT
+    status: implemented

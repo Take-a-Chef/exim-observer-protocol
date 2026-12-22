@@ -3,8 +3,9 @@
 `spec/events.yaml` reserves MESSAGE_RECEIVED, MESSAGE_ACCEPTED, MESSAGE_REJECTED,
 RECIPIENT_ADDED, DELIVERY_START, DELIVERY_SUCCESS, DELIVERY_DEFER, DELIVERY_FAIL,
 MESSAGE_COMPLETE, MESSAGE_FROZEN, MESSAGE_THAWED, MESSAGE_REMOVED, BOUNCE_RECEIVED,
-DSN_RECEIVED, OPEN, and CLICK. Only MESSAGE_ACCEPTED has a payload schema today.
-All other event IDs are placeholders and MUST NOT be emitted under this draft.
+DSN_RECEIVED, OPEN, and CLICK. Of these events only MESSAGE_ACCEPTED has a payload schema. The separate
+[NATIVE_EVENT and local submission schemas](adr/0006-local-observations.md)
+carry observations without assigning meanings to reserved event IDs.
 
 MESSAGE_ACCEPTED records a message accepted for processing, not a delivery
 success. It requires the events capability and a nonzero header sequence,

@@ -42,6 +42,8 @@ const (
 	FieldErrorText = 14
 	// FieldSender is the FIELD_SENDER registry value.
 	FieldSender = 15
+	// FieldNativeName is the FIELD_NATIVE_NAME registry value.
+	FieldNativeName = 16
 	// MsgHello is the MSG_HELLO registry value.
 	MsgHello = 1
 	// MsgHelloAck is the MSG_HELLO_ACK registry value.
@@ -54,6 +56,10 @@ const (
 	MsgQueueCount = 514
 	// MsgQueueCountResponse is the MSG_QUEUE_COUNT_RESPONSE registry value.
 	MsgQueueCountResponse = 1026
+	// MsgNativeEvent is the MSG_NATIVE_EVENT registry value.
+	MsgNativeEvent = 273
+	// MsgLocalObservation is the MSG_LOCAL_OBSERVATION registry value.
+	MsgLocalObservation = 1537
 	// EventMessageReceived is the EVENT_MESSAGE_RECEIVED registry value.
 	EventMessageReceived = 1
 	// EventMessageAccepted is the EVENT_MESSAGE_ACCEPTED registry value.
@@ -86,6 +92,8 @@ const (
 	EventOpen = 15
 	// EventClick is the EVENT_CLICK registry value.
 	EventClick = 16
+	// EventNativeEvent is the EVENT_NATIVE_EVENT registry value.
+	EventNativeEvent = 17
 	// CommandQueueList is the COMMAND_QUEUE_LIST registry value.
 	CommandQueueList = 1
 	// CommandQueueCount is the COMMAND_QUEUE_COUNT registry value.
@@ -138,6 +146,8 @@ const (
 	CapEngagement uint64 = 8192
 	// CapQueueCount is the CAP_QUEUE_COUNT registry value.
 	CapQueueCount uint64 = 16384
+	// CapNativeEvents is the CAP_NATIVE_EVENTS registry value.
+	CapNativeEvents uint64 = 32768
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.
@@ -182,6 +192,7 @@ var fieldRules = map[uint16]fieldRule{
 	13: {2, 5},
 	14: {1024, 4},
 	15: {320, 4},
+	16: {64, 3},
 }
 var messageRules = map[uint16]messageRule{
 	1:    {22, 22},
@@ -190,4 +201,6 @@ var messageRules = map[uint16]messageRule{
 	258:  {3392, 36288},
 	514:  {32, 32},
 	1026: {4128, 4128},
+	273:  {68672, 69056},
+	1537: {67584, 67968},
 }

@@ -29,3 +29,5 @@ capabilities:
     name: ENGAGEMENT
   - id: 14
     name: QUEUE_COUNT
+  - id: 15
+    name: NATIVE_EVENTS

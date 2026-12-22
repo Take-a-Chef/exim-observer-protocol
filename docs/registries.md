@@ -23,6 +23,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 13  | ERROR_CODE       |
 | 14  | ERROR_TEXT       |
 | 15  | SENDER           |
+| 16  | NATIVE_NAME      |
 
 ## Messages
 
@@ -34,6 +35,8 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 258  | MESSAGE_ACCEPTED     |
 | 514  | QUEUE_COUNT          |
 | 1026 | QUEUE_COUNT_RESPONSE |
+| 273  | NATIVE_EVENT         |
+| 1537 | LOCAL_OBSERVATION    |
 
 ## Events
 
@@ -55,6 +58,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 14  | DSN_RECEIVED     |
 | 15  | OPEN             |
 | 16  | CLICK            |
+| 17  | NATIVE_EVENT     |
 
 ## Commands
 
@@ -91,6 +95,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 12  | DSN             |
 | 13  | ENGAGEMENT      |
 | 14  | QUEUE_COUNT     |
+| 15  | NATIVE_EVENTS   |
 
 ## Errors
 

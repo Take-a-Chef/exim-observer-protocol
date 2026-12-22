@@ -111,7 +111,8 @@ uint16_t exob_validate(const exob_frame *frame) {
     if (rule == NULL) {
         return EXOB_ERROR_UNSUPPORTED_MESSAGE;
     }
-    if ((frame->type == EXOB_MSG_MESSAGE_ACCEPTED) != (frame->sequence != 0)) {
+    if ((frame->type == EXOB_MSG_MESSAGE_ACCEPTED || frame->type == EXOB_MSG_NATIVE_EVENT) !=
+        (frame->sequence != 0)) {
         return EXOB_ERROR_INVALID_REQUEST;
     }
     uint32_t seen = 0;
@@ -145,6 +146,9 @@ uint16_t exob_validate(const exob_frame *frame) {
             return EXOB_ERROR_INVALID_REQUEST;
         }
         seen |= bit;
+    }
+    if (frame->type == EXOB_MSG_LOCAL_OBSERVATION && size + EXOB_HEADER_SIZE > 512u) {
+        return EXOB_ERROR_INVALID_FRAME;
     }
     if ((seen & rule->required) != rule->required) {
         return EXOB_ERROR_INVALID_REQUEST;

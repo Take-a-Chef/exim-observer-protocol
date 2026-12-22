@@ -16,7 +16,7 @@ semantics. Implementations MUST apply both. [Framing](framing.md) defines every 
 | 0x0500–0x05ff | Reserved heartbeat/status                                  |
 | 0x0600–0xffff | Reserved                                                   |
 
-Only the six message types below have encodings in this draft. Reserved IDs MUST
+See also [native events and local submissions](adr/0006-local-observations.md). Reserved IDs MUST
 NOT be sent or accepted as implemented messages. Published IDs are never reused.
 
 ## Implemented schemas
@@ -32,6 +32,9 @@ known; unknown optional tags follow the framing extension rule.
 | MESSAGE_ACCEPTED     | 0x0102 | server_id, exim_id, event_id, timestamp | tracking_id, sender    | nonzero  |
 | QUEUE_COUNT          | 0x0202 | request_id                              | none                   | 0        |
 | QUEUE_COUNT_RESPONSE | 0x0402 | request_id, queue_count                 | none                   | 0        |
+
+The [observation extension](adr/0006-local-observations.md) defines
+NATIVE_EVENT, LOCAL_OBSERVATION and tag 16. The 0x0600 namespace is local only.
 
 ## Fields
 

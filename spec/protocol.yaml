@@ -67,6 +67,10 @@ fields:
     name: SENDER
     kind: text
     max_length: 320
+  - id: 16
+    name: NATIVE_NAME
+    kind: identifier
+    max_length: 64
 messages:
   - id: 1
     name: HELLO
@@ -109,3 +113,11 @@ messages:
       - 5
       - 12
     optional: []
+  - id: 273
+    name: NATIVE_EVENT
+    required: [6, 10, 11, 16]
+    optional: [7, 8]
+  - id: 1537
+    name: LOCAL_OBSERVATION
+    required: [11, 16]
+    optional: [7, 8]

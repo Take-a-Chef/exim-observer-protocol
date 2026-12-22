@@ -28,3 +28,5 @@ incompatible HELLO is valid syntax; negotiation must return UNSUPPORTED_VERSION.
 Protocol changes must update registries, prose, the C implementation, golden and
 malformed fixtures, compatibility tests, and changelog together. Stable versioned
 vectors are append-only. CI checks generated content without mutating the tree.
+
+Native events require explicit negotiation of bit 15. Local submissions stay off agent links. Legacy MESSAGE_ACCEPTED bytes are unchanged.

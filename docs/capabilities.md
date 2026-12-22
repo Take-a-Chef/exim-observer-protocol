@@ -1,9 +1,9 @@
 # Capability and version negotiation
 
-Capabilities are a big-endian uint64 bitmap. Bit positions 0–14 are registered
+Capabilities are a big-endian uint64 bitmap. Bit positions 0–15 are registered
 in `spec/capabilities.yaml`: events, tracking, queue-list, queue-control,
 message-headers, message-body, message-log, force-delivery, freeze, thaw, remove,
-bounce, dsn, engagement, and queue-count. Bits 15–63 are reserved for additions.
+bounce, dsn, engagement, and queue-count. NATIVE_EVENTS is bit 15. Bits 16–63 are reserved for additions.
 Unknown bits are retained; they never authorize unknown behavior. A peer MUST
 advertise only functionality it implements and is willing to expose.
 
@@ -39,6 +39,7 @@ own bootstrap compatibility story.
 | Operation/data                          | Required negotiated bits |
 | --------------------------------------- | ------------------------ |
 | MESSAGE_ACCEPTED                        | events                   |
+| NATIVE_EVENT                            | events and native-events |
 | tracking_id on an event                 | events and tracking      |
 | QUEUE_COUNT and its successful response | queue-count              |
 | ERROR / handshake                       | none                     |
