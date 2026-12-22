@@ -56,7 +56,7 @@ func validField(v []byte, r fieldRule) bool {
 
 // AuditFields decodes the bounded, single-valued attributes on a validated frame.
 func AuditFields(b []byte) (map[string]string, error) {
-	if len(b) > 4096 || !utf8.Valid(b) {
+	if len(b) > fieldRules[FieldAudit].max || !utf8.Valid(b) {
 		return nil, ErrorInvalidRequest
 	}
 	attrs := make(map[string]string)
