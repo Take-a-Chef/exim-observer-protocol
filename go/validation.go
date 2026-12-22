@@ -17,11 +17,11 @@ func validField(v []byte, r fieldRule) bool {
 		return false
 	}
 	switch r.kind {
-	case 0, 1:
+	case kindVersion, kindUint64:
 		return len(v) == r.max
-	case 2:
+	case kindNonzero64:
 		return len(v) == 8 && binary.BigEndian.Uint64(v) != 0
-	case 3:
+	case kindIdentifier:
 		if len(v) == 0 {
 			return false
 		}
@@ -31,14 +31,14 @@ func validField(v []byte, r fieldRule) bool {
 			}
 		}
 		return true
-	case 4:
+	case kindText:
 		return utf8.Valid(v) && bytes.IndexByte(v, 0) < 0
-	case 5:
+	case kindError:
 		return len(v) == 2 && binary.BigEndian.Uint16(v) > uint16(ErrorOK) &&
 			binary.BigEndian.Uint16(v) <= uint16(ErrorTemporaryError)
-	case 6:
+	case kindBytes:
 		return true
-	case 7:
+	case kindOperation:
 		if len(v) != 32 {
 			return false
 		}
@@ -48,7 +48,7 @@ func validField(v []byte, r fieldRule) bool {
 			}
 		}
 		return true
-	case 8:
+	case kindBoolean:
 		return len(v) == 1 && v[0] <= 1
 	}
 	return false

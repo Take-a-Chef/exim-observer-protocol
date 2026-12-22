@@ -316,35 +316,48 @@ const (
 	ErrorTemporaryError Code = 12
 )
 
+// Field kinds select the content check in validField.
+const (
+	kindVersion = iota
+	kindUint64
+	kindNonzero64
+	kindIdentifier
+	kindText
+	kindError
+	kindBytes
+	kindOperation
+	kindBoolean
+)
+
 var fieldRules = map[uint16]fieldRule{
-	1:  {2, 0},
-	2:  {2, 0},
-	3:  {2, 0},
-	4:  {8, 1},
-	5:  {8, 2},
-	6:  {64, 3},
-	7:  {128, 3},
-	8:  {64, 3},
-	9:  {128, 3},
-	10: {128, 3},
-	11: {8, 1},
-	12: {8, 1},
-	13: {2, 5},
-	14: {1024, 4},
-	15: {320, 4},
-	16: {64, 3},
-	17: {8, 1},
-	18: {8, 2},
-	19: {32768, 6},
-	20: {32, 7},
-	21: {23, 3},
-	22: {1, 8},
-	23: {8, 1},
-	24: {32, 3},
-	25: {320, 4},
-	26: {320, 4},
-	27: {8, 2},
-	28: {4096, 4},
+	1:  {2, kindVersion},
+	2:  {2, kindVersion},
+	3:  {2, kindVersion},
+	4:  {8, kindUint64},
+	5:  {8, kindNonzero64},
+	6:  {64, kindIdentifier},
+	7:  {128, kindIdentifier},
+	8:  {64, kindIdentifier},
+	9:  {128, kindIdentifier},
+	10: {128, kindIdentifier},
+	11: {8, kindUint64},
+	12: {8, kindUint64},
+	13: {2, kindError},
+	14: {1024, kindText},
+	15: {320, kindText},
+	16: {64, kindIdentifier},
+	17: {8, kindUint64},
+	18: {8, kindNonzero64},
+	19: {32768, kindBytes},
+	20: {32, kindOperation},
+	21: {23, kindIdentifier},
+	22: {1, kindBoolean},
+	23: {8, kindUint64},
+	24: {32, kindIdentifier},
+	25: {320, kindText},
+	26: {320, kindText},
+	27: {8, kindNonzero64},
+	28: {4096, kindText},
 }
 var messageRules = map[uint16]messageRule{
 	1:    {22, 22},

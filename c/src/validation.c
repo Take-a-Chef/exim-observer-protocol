@@ -1,5 +1,6 @@
 #include "exob_protocol.h"
 #include <stdbool.h>
+#include <string.h>
 
 struct field_rule {
     uint16_t id, max;
@@ -67,7 +68,6 @@ static bool valid_identifier(const uint8_t *v, size_t n) {
     }
     return true;
 }
-#include <string.h>
 
 static bool valid_audit(const uint8_t *v, size_t n) {
     static const char *const keys[] = {
@@ -106,22 +106,22 @@ static bool valid_field(const exob_field *f, const struct field_rule *r) {
         return false;
     }
     switch (r->kind) {
-    case 0:
-    case 1:
+    case KIND_VERSION:
+    case KIND_UINT64:
         return f->length == r->max;
-    case 2:
+    case KIND_NONZERO64:
         return f->length == 8 && exob_read_uint(f->value, 8) != 0;
-    case 3:
+    case KIND_IDENTIFIER:
         return valid_identifier(f->value, f->length);
-    case 4:
+    case KIND_TEXT:
         return valid_text(f->value, f->length) &&
                (f->id != EXOB_FIELD_AUDIT || valid_audit(f->value, f->length));
-    case 5:
+    case KIND_ERROR:
         return f->length == 2 && exob_read_uint(f->value, 2) > EXOB_ERROR_OK &&
                exob_read_uint(f->value, 2) <= EXOB_ERROR_TEMPORARY_ERROR;
-    case 6:
+    case KIND_BYTES:
         return true;
-    case 7:
+    case KIND_OPERATION:
         if (f->length != 32)
             return false;
         for (size_t i = 0; i < f->length; ++i) {
@@ -130,7 +130,7 @@ static bool valid_field(const exob_field *f, const struct field_rule *r) {
                 return false;
         }
         return true;
-    case 8:
+    case KIND_BOOLEAN:
         return f->length == 1 && f->value[0] <= 1;
     default:
         return false;

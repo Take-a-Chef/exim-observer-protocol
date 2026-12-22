@@ -29,6 +29,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Changed
 
+- Generate named field kinds for both codecs instead of repeating numeric values.
+
 - Update the pinned Go analysis tools. golangci-lint v2.13.2 cannot read the
   export data of current Go 1.27 toolchains.
 
