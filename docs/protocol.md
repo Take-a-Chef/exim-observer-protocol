@@ -127,3 +127,36 @@ separate events. Do not send free-form responses, headers or credentials.
 Local frames carrying audit data have a 5120-byte ceiling. Other local
 submissions retain the 512-byte limit. Audit data requires private storage,
 including pending WAL records and the receiver's replay store.
+
+## Audit failure evidence
+
+The reason value is a bounded identifier. Prefix a reason inferred from
+diagnostic text with `hint_`. Treat historical records without that prefix
+as unspecified evidence unless an enhanced status or native code confirms
+the result. Never include the diagnostic text itself. A more specific
+enhanced status takes precedence over a hint. Successful deliveries carry
+no failure category. Unknown errors must remain visible.
+
+| Category       | Reason identifiers                  |
+| -------------- | ----------------------------------- |
+| dns            | dns_failure                         |
+| connection     | refused, timeout, unavailable       |
+| tls            | tls_failure                         |
+| authentication | auth_failure                        |
+| mailbox        | unknown_user, disabled              |
+| quota          | mailbox_full, too_large             |
+| routing        | no_route, bad_domain, retry_expired |
+| retry_wait     | retry_wait                          |
+| policy         | policy, forbidden                   |
+| reputation     | reputation                          |
+| ratelimit      | ratelimit                           |
+| greylisting    | greylisting                         |
+| spam           | spam                                |
+| spf            | spf                                 |
+| dkim           | dkim                                |
+| dmarc          | dmarc                               |
+| local          | local                               |
+| unknown        | unknown                             |
+
+These names describe evidence for the failed operation. A sender policy
+check in a separate acceptance record does not establish a rejection cause.
