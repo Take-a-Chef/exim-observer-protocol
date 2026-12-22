@@ -12,7 +12,11 @@ request without NAMED_QUEUE or silently retry it against the default queue.
   server_id and ack_sequence (tag 27, nonzero uint64). Acknowledge only after
   durable publication or verified identical replay. One event is outstanding.
   On disconnect or timeout replay identical bytes, requiring the original
-  features. There is no cumulative ACK. Before local persistence loss remains
+  features. An agent that can never accept a record replies ERROR with
+  INVALID_REQUEST and no request_id, then closes. The producer may set that
+  record aside and continue. Every other error, disconnect or timeout keeps the
+  record pending. Agents must not use INVALID_REQUEST for temporary faults.
+  There is no cumulative ACK. Before local persistence loss remains
   possible. Keep the legacy best-effort session available.
 - NAMED_QUEUE adds optional queue_name (24, identifier, 32 bytes) to commands.
   Omission means the default queue. Allowlist names at the service. Bind queue
