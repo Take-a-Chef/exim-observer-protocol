@@ -45,7 +45,7 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Fixed
 
-- None.
+- Reject successful Go inspection replies when the request exceeds 32768 bytes, even for short replies.
 
 ### Security
 

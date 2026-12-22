@@ -5,7 +5,9 @@ A local producer worker owns a durable server identity and counter. A trusted
 local process may submit one LOCAL_OBSERVATION (0x0601) on an authenticated
 local record socket. This connection has no HELLO, response or replay contract.
 It is separate from all negotiated agent and control sessions. The record is
-bounded to 512 bytes including framing. Only the producer assigns sequence and
+bounded to 512 bytes including framing unless it carries the optional
+[audit field](../protocol.md#private-audit-events). That extension allows
+5120 bytes including framing. Only the producer assigns sequence and
 event ID. Loss before forwarding or gaps after reservation are possible.
 
 The submission has sequence zero, timestamp and native_name (tag 16, identifier,

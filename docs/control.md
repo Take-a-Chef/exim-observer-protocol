@@ -39,6 +39,12 @@ data. Exclude deleted headers and internal spool records. Body size counts only
 body bytes. Never interpret data as trusted text. Enforce range and capability
 limits in the service before accessing a message.
 
+In Go, use `protocol.CheckResponse(request, response)` to correlate a reply
+after decoding. A successful inspection requires both a valid request limit
+and a data length at or below that limit. A correlated ERROR returns the
+peer's error code. Check negotiated capabilities separately before sending
+the request.
+
 ## Mutation semantics
 
 Use a fresh random 128-bit operation_id encoded in lowercase hexadecimal.
