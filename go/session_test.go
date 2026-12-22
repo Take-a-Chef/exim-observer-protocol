@@ -1,6 +1,7 @@
 package protocol
 
 import (
+	"encoding/binary"
 	"errors"
 	"os"
 	"testing"
@@ -114,5 +115,22 @@ func TestOperationGates(t *testing.T) {
 		if gate, err := RequiredCapabilities(controlFixture(t, name)); err != nil || gate != caps {
 			t.Fatal(name, gate, err)
 		}
+	}
+}
+
+func TestInspectionResponseLimit(t *testing.T) {
+	for _, name := range []string{"control-headers", "control-body", "control-log"} {
+		t.Run(name, func(t *testing.T) {
+			req := controlFixture(t, name)
+			resp := controlFixture(t, name+"-response")
+			binary.BigEndian.PutUint64(req.Find(FieldLimit), MaxInspectionBytes)
+			if err := CheckResponse(req, resp); err != nil {
+				t.Fatal(err)
+			}
+			binary.BigEndian.PutUint64(req.Find(FieldLimit), MaxInspectionBytes+1)
+			if err := CheckResponse(req, resp); !errors.Is(err, ErrorInvalidRequest) {
+				t.Fatalf("accepted oversized inspection limit with short response: %v", err)
+			}
+		})
 	}
 }

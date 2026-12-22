@@ -109,9 +109,11 @@ func CheckResponse(request, response Frame) error {
 	if request.Type == MsgQueueList {
 		return checkPage(request, response)
 	}
-	if limit := request.Find(FieldLimit); limit != nil &&
-		uint64(len(response.Find(FieldData))) > binary.BigEndian.Uint64(limit) {
-		return ErrorInvalidRequest
+	if field := request.Find(FieldLimit); field != nil {
+		limit := binary.BigEndian.Uint64(field)
+		if limit > MaxInspectionBytes || uint64(len(response.Find(FieldData))) > limit {
+			return ErrorInvalidRequest
+		}
 	}
 	return nil
 }
