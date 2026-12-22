@@ -54,6 +54,54 @@ func validField(v []byte, r fieldRule) bool {
 	return false
 }
 
+// AuditFields decodes the bounded, single-valued attributes on a validated frame.
+func AuditFields(b []byte) (map[string]string, error) {
+	if len(b) > 4096 || !utf8.Valid(b) {
+		return nil, ErrorInvalidRequest
+	}
+	attrs := make(map[string]string)
+	for len(b) > 0 {
+		line, rest, ok := bytes.Cut(b, []byte{'\n'})
+		key, val, has := bytes.Cut(line, []byte{'='})
+		if !ok || !has || len(val) == 0 || len(val) > 320 || attrs[string(key)] != "" {
+			return nil, ErrorInvalidRequest
+		}
+		switch string(key) {
+		case "kind",
+			"sender",
+			"recipient",
+			"original_recipient",
+			"original_id",
+			"stage",
+			"smtp",
+			"enhanced",
+			"reason",
+			"host",
+			"ip",
+			"port",
+			"router",
+			"protocol",
+			"queue_us",
+			"index",
+			"error",
+			"incomplete":
+		default:
+			return nil, ErrorInvalidRequest
+		}
+		for _, c := range val {
+			if c < 32 || c == 127 {
+				return nil, ErrorInvalidRequest
+			}
+		}
+		attrs[string(key)] = string(val)
+		b = rest
+	}
+	if attrs["kind"] == "" {
+		return nil, ErrorInvalidRequest
+	}
+	return attrs, nil
+}
+
 // Validate enforces framing bounds, canonical ordering and message schemas.
 func Validate(f Frame) error {
 	if f.Version.Major != Major || f.Version.Minor < Minor {
@@ -92,9 +140,14 @@ func Validate(f Frame) error {
 		if rule.allowed&bit == 0 || !validField(v.Value, r) {
 			return ErrorInvalidRequest
 		}
+		if v.ID == FieldAudit {
+			if _, err := AuditFields(v.Value); err != nil {
+				return err
+			}
+		}
 		seen |= bit
 	}
-	if f.Type == MsgLocalObservation && size+HeaderSize > 512 {
+	if f.Type == MsgLocalObservation && size+HeaderSize > 512 && (seen&(1<<FieldAudit) == 0 || size+HeaderSize > 5120) {
 		return ErrorInvalidFrame
 	}
 	if seen&rule.required != rule.required {

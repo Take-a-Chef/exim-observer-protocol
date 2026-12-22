@@ -66,6 +66,8 @@ const (
 	FieldArgument = 26
 	// FieldAckSequence is the FIELD_ACK_SEQUENCE registry value.
 	FieldAckSequence = 27
+	// FieldAudit is the FIELD_AUDIT registry value.
+	FieldAudit = 28
 	// MsgHello is the MSG_HELLO registry value.
 	MsgHello = 1
 	// MsgHelloAck is the MSG_HELLO_ACK registry value.
@@ -276,6 +278,8 @@ const (
 	CapAddRecipient uint64 = 33554432
 	// CapEditSender is the CAP_EDIT_SENDER registry value.
 	CapEditSender uint64 = 67108864
+	// CapAuditEvents is the CAP_AUDIT_EVENTS registry value.
+	CapAuditEvents uint64 = 134217728
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.
@@ -332,16 +336,17 @@ var fieldRules = map[uint16]fieldRule{
 	25: {320, 4},
 	26: {320, 4},
 	27: {8, 2},
+	28: {4096, 4},
 }
 var messageRules = map[uint16]messageRule{
 	1:    {22, 22},
 	2:    {24, 24},
 	3:    {8192, 24608},
-	258:  {3392, 33590720},
+	258:  {3392, 302026176},
 	514:  {32, 16777248},
 	1026: {4128, 4128},
-	273:  {68672, 33623488},
-	1537: {67584, 33622400},
+	273:  {68672, 302058944},
+	1537: {67584, 302057856},
 	513:  {262176, 19136544},
 	1025: {524320, 2621472},
 	515:  {288, 16777504},

@@ -107,3 +107,23 @@ Codec validation is stateless. Applications must additionally check handshake
 state, the selected header version, capability gates, request correlation,
 durable event identity, peer identity and authorization. No helper here opens a
 socket, executes a command, maintains session state, or stores a WAL.
+
+## Private audit events
+
+AUDIT_EVENTS requires DURABLE_EVENTS and EVENTS. Field 28 is opt-in on
+LOCAL_OBSERVATION, NATIVE_EVENT and MESSAGE_ACCEPTED. An older receiver must
+never be sent this field. Identification, timestamp and sequence belong to
+the containing event. Keep the existing event name for metric accounting.
+
+The value contains at most 4096 UTF-8 bytes of unique key=value records,
+each terminated by LF. Split only on the first equals sign. Values contain
+1 to 320 bytes without ASCII control characters. The mandatory kind names
+the result. Optional fields are sender, recipient, original_recipient,
+original_id, index, stage, smtp, enhanced, reason, host, ip, port, router,
+protocol, queue_us, error and incomplete. Use decimal numbers for timings,
+ports and indices. Use <> for a null reverse path. Only predefined reasons
+and stages are allowed at the producer. Additional recipients travel in
+separate events. Do not send free-form responses, headers or credentials.
+Local frames carrying audit data have a 5120-byte ceiling. Other local
+submissions retain the 512-byte limit. Audit data requires private storage,
+including pending WAL records and the receiver's replay store.

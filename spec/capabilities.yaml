@@ -53,3 +53,5 @@ capabilities:
     name: ADD_RECIPIENT
   - id: 26
     name: EDIT_SENDER
+  - id: 27
+    name: AUDIT_EVENTS

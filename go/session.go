@@ -24,6 +24,9 @@ func RequiredCapabilities(f Frame) (uint64, error) {
 	if f.Find(FieldDetails) != nil {
 		caps |= CapEventDetails
 	}
+	if f.Find(FieldAudit) != nil {
+		caps |= CapAuditEvents | CapDurableEvents
+	}
 	return caps, nil
 }
 

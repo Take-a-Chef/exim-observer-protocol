@@ -67,6 +67,40 @@ static bool valid_identifier(const uint8_t *v, size_t n) {
     }
     return true;
 }
+#include <string.h>
+
+static bool valid_audit(const uint8_t *v, size_t n) {
+    static const char *const keys[] = {
+        "kind",        "sender",    "recipient", "original_recipient",
+        "original_id", "stage",     "smtp",      "enhanced",
+        "reason",      "host",      "ip",        "port",
+        "router",      "protocol",  "queue_us",  "index",
+        "error",       "incomplete"};
+    uint32_t seen = 0;
+    while (n > 0) {
+        const uint8_t *end = memchr(v, '\n', n);
+        if (!end)
+            return false;
+        size_t len = (size_t)(end - v);
+        const uint8_t *eq = memchr(v, '=', len);
+        if (!eq || eq + 1 == end || end - eq > 321)
+            return false;
+        size_t i = 0;
+        while (i < sizeof(keys) / sizeof(keys[0]) &&
+               (strlen(keys[i]) != (size_t)(eq - v) || memcmp(keys[i], v, (size_t)(eq - v)) != 0))
+            ++i;
+        if (i == sizeof(keys) / sizeof(keys[0]) || (seen & (UINT32_C(1) << i)))
+            return false;
+        seen |= UINT32_C(1) << i;
+        for (const uint8_t *p = eq + 1; p < end; ++p)
+            if (*p < 32 || *p == 127)
+                return false;
+        n -= len + 1;
+        v = end + 1;
+    }
+    return (seen & 1u) != 0;
+}
+
 static bool valid_field(const exob_field *f, const struct field_rule *r) {
     if (f->length > r->max) {
         return false;
@@ -80,7 +114,8 @@ static bool valid_field(const exob_field *f, const struct field_rule *r) {
     case 3:
         return valid_identifier(f->value, f->length);
     case 4:
-        return valid_text(f->value, f->length);
+        return valid_text(f->value, f->length) &&
+               (f->id != EXOB_FIELD_AUDIT || valid_audit(f->value, f->length));
     case 5:
         return f->length == 2 && exob_read_uint(f->value, 2) > EXOB_ERROR_OK &&
                exob_read_uint(f->value, 2) <= EXOB_ERROR_TEMPORARY_ERROR;
@@ -160,7 +195,8 @@ uint16_t exob_validate(const exob_frame *frame) {
         }
         seen |= bit;
     }
-    if (frame->type == EXOB_MSG_LOCAL_OBSERVATION && size + EXOB_HEADER_SIZE > 512u) {
+    if (frame->type == EXOB_MSG_LOCAL_OBSERVATION && size + EXOB_HEADER_SIZE > 512u &&
+        (!(seen & (UINT32_C(1) << EXOB_FIELD_AUDIT)) || size + EXOB_HEADER_SIZE > 5120u)) {
         return EXOB_ERROR_INVALID_FRAME;
     }
     if ((seen & rule->required) != rule->required) {

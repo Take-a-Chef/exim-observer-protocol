@@ -115,6 +115,10 @@ fields:
     name: ACK_SEQUENCE
     kind: nonzero64
     max_length: 8
+  - id: 28
+    name: AUDIT
+    kind: text
+    max_length: 4096
 messages:
   - id: 1
     name: HELLO
@@ -131,7 +135,7 @@ messages:
   - id: 258
     name: MESSAGE_ACCEPTED
     required: [6, 8, 10, 11]
-    optional: [7, 15, 25]
+    optional: [7, 15, 25, 28]
   - id: 514
     name: QUEUE_COUNT
     required: [5]
@@ -143,11 +147,11 @@ messages:
   - id: 273
     name: NATIVE_EVENT
     required: [6, 10, 11, 16]
-    optional: [7, 8, 25]
+    optional: [7, 8, 25, 28]
   - id: 1537
     name: LOCAL_OBSERVATION
     required: [11, 16]
-    optional: [7, 8, 25]
+    optional: [7, 8, 25, 28]
   - id: 513
     name: QUEUE_LIST
     required: [5, 18]

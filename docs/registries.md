@@ -35,6 +35,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 25  | DETAILS          |
 | 26  | ARGUMENT         |
 | 27  | ACK_SEQUENCE     |
+| 28  | AUDIT            |
 
 ## Messages
 
@@ -160,6 +161,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 24  | MOVE            |
 | 25  | ADD_RECIPIENT   |
 | 26  | EDIT_SENDER     |
+| 27  | AUDIT_EVENTS    |
 
 ## Errors
 
