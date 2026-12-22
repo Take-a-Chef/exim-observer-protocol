@@ -57,3 +57,5 @@ capabilities:
     name: AUDIT_EVENTS
   - id: 28
     name: QUEUE_PENDING
+  - id: 29
+    name: AUDIT_REPORTS

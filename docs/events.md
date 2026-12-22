@@ -33,3 +33,29 @@ Sequence gaps permit loss detection but do not prove permanent loss.
 after negotiation, so a producer can replay unacknowledged records. This draft
 has no replay request message and promises neither exactly-once delivery nor an
 event delivery transport.
+
+## Received mail reports
+
+The opt-in AUDIT_REPORTS capability (bit 29) adds two NATIVE_EVENT names.
+Both require EVENTS, NATIVE_EVENTS, DURABLE_EVENTS and AUDIT_EVENTS. The DSN
+bit and DSN_RECEIVED message remain reserved. The Exim ID identifies the
+incoming report. Never substitute a claimed original queue ID.
+
+- `report:dsn` uses `kind=dsn`, a recipient, an enhanced status and the
+  [DSN action](https://www.rfc-editor.org/rfc/rfc3464#section-2.3.3) as
+  `stage` (failed, delayed, delivered, relayed or expanded).
+- `report:arf` uses `kind=arf` and the lowercase
+  [feedback type](https://www.rfc-editor.org/rfc/rfc5965#section-3.1)
+  as `stage`. Send a single record without recipient for redacted reports.
+
+Emit one record per reported recipient with a one-based `index`. The only
+optional detail is `mid_sha256` for the attached original Message-ID, gated
+by EVENT_DETAILS. Treat the digest and all report data as unverified. Keep
+them separate from observed SMTP results. Never send message bodies, raw
+headers, diagnostic prose or attachments.
+
+On the private submission socket the same names use LOCAL_OBSERVATION.
+For reports only, the worker returns EVENT_ACK with its server ID and
+assigned sequence after local WAL persistence. This confirms local storage.
+Downstream acknowledgement is independent. A lost reply can lead to duplicate
+submissions, identifiable by report Exim ID, server, kind and index.

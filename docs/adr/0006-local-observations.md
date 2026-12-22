@@ -3,7 +3,7 @@
 SMTP processes must never wait for disk, a peer or a sequence allocator.
 A local producer worker owns a durable server identity and counter. A trusted
 local process may submit one LOCAL_OBSERVATION (0x0601) on an authenticated
-local record socket. This connection has no HELLO, response or replay contract.
+local record socket. This connection has no HELLO or replay contract. Only [received reports](../events.md#received-mail-reports) request a reply.
 It is separate from all negotiated agent and control sessions. The record is
 bounded to 512 bytes including framing unless it carries the optional
 [audit field](../protocol.md#private-audit-events). That extension allows

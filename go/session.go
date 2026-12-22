@@ -52,6 +52,13 @@ func baseCapabilities(f Frame) (uint64, error) {
 		caps := CapEvents
 		if f.Type == MsgNativeEvent {
 			caps |= CapNativeEvents
+			switch string(f.Find(FieldNativeName)) {
+			case "report:dsn", "report:arf":
+				if f.Find(FieldEximID) == nil || f.Find(FieldAudit) == nil {
+					return 0, ErrorInvalidRequest
+				}
+				caps |= CapAuditReports
+			}
 		}
 		if f.Find(FieldTrackingID) != nil {
 			caps |= CapTracking

@@ -288,6 +288,8 @@ const (
 	CapAuditEvents uint64 = 134217728
 	// CapQueuePending is the CAP_QUEUE_PENDING registry value.
 	CapQueuePending uint64 = 268435456
+	// CapAuditReports is the CAP_AUDIT_REPORTS registry value.
+	CapAuditReports uint64 = 536870912
 	// ErrorOK is the ERROR_OK registry value.
 	ErrorOK Code = 0
 	// ErrorInvalidFrame is the ERROR_INVALID_FRAME registry value.

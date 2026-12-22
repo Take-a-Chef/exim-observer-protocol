@@ -166,6 +166,7 @@ The YAML registries are authoritative. Reserved identifiers are not implemented.
 | 26  | EDIT_SENDER     |
 | 27  | AUDIT_EVENTS    |
 | 28  | QUEUE_PENDING   |
+| 29  | AUDIT_REPORTS   |
 
 ## Errors
 

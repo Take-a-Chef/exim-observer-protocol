@@ -132,3 +132,7 @@ save('control-pending-response', frame(1043, request + pending))
 save('control-pending-missing', frame(787, request), 5)
 save('control-pending-incomplete', frame(1043, request + pending[:-1]), 5)
 save('audit-hint', frame(273, native+[(28,txt('kind=deferred\nreason=hint_greylisting\nsmtp=451\n'))],7))
+for kind, attrs in [('dsn', 'stage=failed\nenhanced=5.1.1\nrecipient=a@example.org\n'), ('arf', 'stage=abuse\n')]:
+    fields = [(6, txt('mx-1')), (8, txt('1abcde-012345-AB')), (10, txt('event-7')), observation[1],
+              (16, txt('report:'+kind)), (28, txt('kind='+kind+'\nindex=1\n'+attrs))]
+    save('report-'+kind, frame(273, fields, 7))

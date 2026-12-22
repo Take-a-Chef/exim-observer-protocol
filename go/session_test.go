@@ -135,3 +135,17 @@ func TestInspectionResponseLimit(t *testing.T) {
 		})
 	}
 }
+
+func TestReportCapabilities(t *testing.T) {
+	for _, name := range []string{"report-dsn", "report-arf"} {
+		f := controlFixture(t, name)
+		want := CapEvents | CapNativeEvents | CapDurableEvents | CapAuditEvents | CapAuditReports
+		if got, err := RequiredCapabilities(f); err != nil || got != want {
+			t.Fatalf("%s: %x %v", name, got, err)
+		}
+		f.Fields = f.Fields[:len(f.Fields)-1]
+		if _, err := RequiredCapabilities(f); !errors.Is(err, ErrorInvalidRequest) {
+			t.Fatal("missing audit", err)
+		}
+	}
+}
