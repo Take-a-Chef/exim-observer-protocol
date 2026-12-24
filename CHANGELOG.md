@@ -54,6 +54,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Fixed
 
+- Require EVENT_DETAILS for a present empty details field in Go before and after encoding. Wire bytes are unchanged.
+
 - Define INVALID_REQUEST as the permanent rejection of a durable event.
 
 - Document tags 16–28, commands 12–19 and capability bits 27–28 in the normative pages.

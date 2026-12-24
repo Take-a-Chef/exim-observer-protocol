@@ -149,3 +149,22 @@ func TestReportCapabilities(t *testing.T) {
 		}
 	}
 }
+
+func TestEmptyEventDetailsCapability(t *testing.T) {
+	f := controlFixture(t, "native-event")
+	f.Fields = append(f.Fields, Field{ID: FieldDetails})
+	wire, err := Encode(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoded, err := Decode(wire)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := CapEvents | CapNativeEvents | CapEventDetails
+	for _, frame := range []Frame{f, decoded} {
+		if got, err := RequiredCapabilities(frame); err != nil || got != want {
+			t.Fatalf("empty details: got %x, want %x, err %v", got, want, err)
+		}
+	}
+}

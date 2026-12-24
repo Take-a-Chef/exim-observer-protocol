@@ -18,14 +18,16 @@ func RequiredCapabilities(f Frame) (uint64, error) {
 	if err != nil {
 		return 0, err
 	}
-	if f.Find(FieldQueueName) != nil {
-		caps |= CapNamedQueue
-	}
-	if f.Find(FieldDetails) != nil {
-		caps |= CapEventDetails
-	}
-	if f.Find(FieldAudit) != nil {
-		caps |= CapAuditEvents | CapDurableEvents
+	// An empty details field may have a nil value before encoding.
+	for _, field := range f.Fields {
+		switch field.ID {
+		case FieldQueueName:
+			caps |= CapNamedQueue
+		case FieldDetails:
+			caps |= CapEventDetails
+		case FieldAudit:
+			caps |= CapAuditEvents | CapDurableEvents
+		}
 	}
 	return caps, nil
 }
