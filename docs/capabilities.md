@@ -37,13 +37,15 @@ own bootstrap compatibility story.
 
 ## Operation gates
 
-| Operation/data                          | Required negotiated bits |
-| --------------------------------------- | ------------------------ |
-| MESSAGE_ACCEPTED                        | events                   |
-| NATIVE_EVENT                            | events and native-events |
-| tracking_id on an event                 | events and tracking      |
-| QUEUE_COUNT and its successful response | queue-count              |
-| ERROR / handshake                       | none                     |
+| Operation/data                          | Required negotiated bits      |
+| --------------------------------------- | ----------------------------- |
+| MESSAGE_ACCEPTED                        | events                        |
+| NATIVE_EVENT                            | events and native-events      |
+| tracking_id on an event                 | events and tracking           |
+| QUEUE_COUNT and its successful response | queue-count                   |
+| queue_name on any command               | command gates and NAMED_QUEUE |
+| details on an event (even empty)        | event gates and EVENT_DETAILS |
+| ERROR / handshake                       | none                          |
 
 An endpoint sending or accepting an operation without its gate returns
 UNSUPPORTED_CAPABILITY when a valid request can be correlated. A capability is

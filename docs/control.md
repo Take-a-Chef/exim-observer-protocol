@@ -6,10 +6,12 @@ gets one terminal response with the same request_id, either the command response
 or ERROR. Reject duplicate or unmatched responses. A connection error can omit
 request_id. The plugin supports one command per connection.
 
-QUEUE_COUNT takes no arguments and returns a uint64 queue_count. Its only gate
-is queue-count. All other commands require CONTROL_V1 (bit 16) and the additional
-bits below. The table omits request_id in both directions. The registry defines
-the exact wire types. Brackets indicate optional fields.
+QUEUE_COUNT on the default queue requires only queue-count and returns a
+uint64 queue_count. All other commands require CONTROL_V1 (bit 16) and their
+operation bits. Any command, including QUEUE_COUNT, can supply queue_name
+with the additional NAMED_QUEUE capability. Omit it for the default queue.
+The table omits queue_name and the request_id echoed in each response.
+The registry defines the wire types. Brackets indicate optional fields.
 
 | Command                | Additional gates                 | Request                | Success           |
 | ---------------------- | -------------------------------- | ---------------------- | ----------------- |

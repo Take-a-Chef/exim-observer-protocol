@@ -6,15 +6,16 @@ semantics. Implementations MUST apply both. [Framing](framing.md) defines every 
 
 ## Message namespace
 
-| Range         | Purpose                                                    |
-| ------------- | ---------------------------------------------------------- |
-| 0x0000–0x00ff | Handshake, errors, future capability updates; 0 is invalid |
-| 0x0100–0x01ff | Events; event ID plus 0x0100                               |
-| 0x0200–0x02ff | Queue commands; command IDs 1–8 plus 0x0200                |
-| 0x0300–0x03ff | Inspection and extended commands; IDs 9–19 plus 0x0300     |
-| 0x0400–0x04ff | Responses; command ID plus 0x0400                          |
-| 0x0500–0x05ff | Reserved heartbeat/status                                  |
-| 0x0600–0xffff | Reserved                                                   |
+| Range         | Purpose                                                       |
+| ------------- | ------------------------------------------------------------- |
+| 0x0000–0x00ff | Handshake, errors, EVENT_ACK and future updates; 0 is invalid |
+| 0x0100–0x01ff | Events; event ID plus 0x0100                                  |
+| 0x0200–0x02ff | Queue commands; command IDs 1–8 plus 0x0200                   |
+| 0x0300–0x03ff | Inspection and extended commands; IDs 9–19 plus 0x0300        |
+| 0x0400–0x04ff | Responses; command ID plus 0x0400                             |
+| 0x0500–0x05ff | Reserved heartbeat/status                                     |
+| 0x0600–0x06ff | Local submissions only; LOCAL_OBSERVATION is 0x0601           |
+| 0x0700–0xffff | Reserved                                                      |
 
 See also [native events and local submissions](adr/0006-local-observations.md). Reserved IDs MUST
 NOT be sent or accepted as implemented messages. Published IDs are never reused.
@@ -30,7 +31,7 @@ known; unknown optional tags follow the framing extension rule.
 | HELLO_ACK            | 0x0002 | selected_version, capabilities          | none                                | 0        |
 | ERROR                | 0x0003 | error_code                              | request_id, error_text              | 0        |
 | MESSAGE_ACCEPTED     | 0x0102 | server_id, exim_id, event_id, timestamp | tracking_id, sender, details, audit | nonzero  |
-| QUEUE_COUNT          | 0x0202 | request_id                              | none                                | 0        |
+| QUEUE_COUNT          | 0x0202 | request_id                              | queue_name                          | 0        |
 | QUEUE_COUNT_RESPONSE | 0x0402 | request_id, queue_count                 | none                                | 0        |
 
 The [observation extension](adr/0006-local-observations.md) defines
