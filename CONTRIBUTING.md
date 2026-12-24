@@ -7,7 +7,7 @@ HTTP, persistence, metrics, and UI out of this repository.
 ## Development environment
 
 Linux amd64 is the initial CI target. The wire contract is architecture independent.
-The C protocol codec targets C11 with GCC or Clang. The Go codec uses Go 1.27.x
+The C protocol codec targets C11 with GCC or Clang. The Go codec uses Go 1.27.x (minimum 1.27.5)
 and the standard library; it does not contain agent logic.
 Observer implementations in other languages belong in separate repositories.
 
@@ -110,7 +110,7 @@ claim protocol stability automatically. Stabilization and public release notes
 require an explicit maintainer decision. Enable private vulnerability reporting
 and branch protection when configuring the GitHub repository.
 
-Go development requires Go 1.27.x. Run `make test-go lint-go fuzz-go`;
+Go development requires Go 1.27.x (minimum 1.27.5). Run `make test-go lint-go fuzz-go`;
 `make check` includes Go race tests, vet, formatting and shared golden vectors.
 All wire changes must update both codecs and shared fixtures together.
 
@@ -118,7 +118,7 @@ All wire changes must update both codecs and shared fixtures together.
 
 Install explicitly with `make tools-go` (network access). Versions are pinned in
 `scripts/go-analysis.mk`: golangci-lint v2.16.0, govulncheck v1.11.0 and NilAway
-v0.0.0-20261222061312-32403d729244, matching the agent. Local analysis was verified
+v0.0.0-20261223161700-00f5cfdb2c05. Local analysis was verified
 with Go 1.27.5. CI reads the required version from `go.mod`.
 Binaries live in ignored `.tools/bin`; ordinary builds never install tools.
 
