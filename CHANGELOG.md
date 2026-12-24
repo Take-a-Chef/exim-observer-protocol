@@ -54,6 +54,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Fixed
 
+- Reject reserved message numbers under other names and non-integer field references during registry generation.
+
 - Require EVENT_DETAILS for a present empty details field in Go before and after encoding. Wire bytes are unchanged.
 
 - Define INVALID_REQUEST as the permanent rejection of a durable event.

@@ -21,6 +21,12 @@ class RegistryTests(unittest.TestCase):
         self.data['protocol']['messages'][0]['required'].append(31)
         self.rejected()
 
+    def test_non_integer_field_reference(self):
+        for value in (True, 1.0):
+            with self.subTest(value=value):
+                self.data['protocol']['messages'][0]['required'][0] = value
+                self.rejected()
+
     def test_optional_required_overlap(self):
         self.data['protocol']['messages'][0]['optional'].append(1)
         self.rejected()
@@ -39,6 +45,19 @@ class RegistryTests(unittest.TestCase):
 
     def test_reserved_message_implemented(self):
         self.data['events']['events'][1]['status'] = 'reserved'
+        self.rejected()
+
+    def test_reserved_event_number_under_another_name(self):
+        self.data['protocol']['messages'].append(
+            dict(id=0x101, name='OTHER_EVENT', required=[6], optional=[])
+        )
+        self.rejected()
+
+    def test_reserved_command_response(self):
+        self.data['commands']['commands'].append(dict(id=20, name='FUTURE', status='reserved'))
+        self.data['protocol']['messages'].append(
+            dict(id=0x414, name='OTHER_RESPONSE', required=[5], optional=[])
+        )
         self.rejected()
 
     def test_yaml_duplicate_key(self):

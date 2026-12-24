@@ -69,19 +69,23 @@ def validate(data=None):
     messages = {m['name']: m['id'] for m in p['messages']}
     for m in p['messages']:
         all_ids = m['required'] + m['optional']
-        require(set(all_ids) <= ids and len(all_ids) == len(set(all_ids)), 'invalid field membership')
+        require(all(type(x) is int and x in ids for x in all_ids), 'invalid field reference')
+        require(len(all_ids) == len(set(all_ids)), 'duplicate field membership')
         require(m['id'] != 0, 'zero message type is reserved')
     for category in ('events', 'commands'):
         for r in data[category][category]:
             require(1 <= r['id'] <= 255, 'category ID outside namespace')
             require(r['status'] in ('implemented', 'reserved'), 'invalid implementation status')
-            if r['status'] == 'implemented':
-                base = 0x100 if category == 'events' else (0x200 if r['id'] <= 8 else 0x300)
-                require(messages.get(r['name']) == base + r['id'], 'message/category ID mismatch')
-                if category == 'commands':
-                    require(messages.get(r['name'] + '_RESPONSE') == 0x400 + r['id'], 'response ID mismatch')
-            else:
-                require(r['name'] not in messages, 'reserved entry cannot have an implemented schema')
+            base = 0x100 if category == 'events' else (0x200 if r['id'] <= 8 else 0x300)
+            schemas = [(r['name'], base + r['id'])]
+            if category == 'commands':
+                schemas.append((r['name'] + '_RESPONSE', 0x400 + r['id']))
+            for name, number in schemas:
+                if r['status'] == 'implemented':
+                    require(messages.get(name) == number, 'message/category ID mismatch')
+                else:
+                    require(name not in messages and number not in messages.values(),
+                            'reserved entry cannot have an implemented schema')
     errors = data['errors']['errors']
     require([r['id'] for r in errors] == list(range(len(errors))), 'error validation requires contiguous IDs')
     require(errors[0]['name'] == 'OK' and errors[-1]['name'] == 'TEMPORARY_ERROR', 'error bound needs codec review')
