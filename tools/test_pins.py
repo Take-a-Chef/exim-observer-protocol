@@ -61,6 +61,33 @@ class PinTest(unittest.TestCase):
         )
         self.assertEqual(self.pin("--check"), 0)
 
+    def test_remote_pins_use_pushed_commit(self):
+        checker = TOOL.with_name("check-remote-pins.py")
+        self.git(self.sibling, "branch", "-M", "main")
+        remote = self.root.parent / "published"
+        self.git(self.sibling, "clone", "--bare", ".", str(remote))
+        self.git(self.sibling, "remote", "add", "origin", str(remote))
+        old_tip = self.git(self.root, "rev-parse", "HEAD")
+        new = self.commit(self.sibling, "local only")
+        self.assertEqual(self.pin(), 0)
+        self.commit(self.root, "new pin")
+
+        def check(tip):
+            return subprocess.run(
+                [sys.executable, checker, "origin", "test"], cwd=self.root, env=ENV,
+                input=f"refs/heads/main {tip} refs/heads/main {old_tip}\n",
+                capture_output=True, text=True, check=False,
+            )
+
+        self.assertEqual(check(old_tip).returncode, 0)
+        self.assertEqual(check("0" * 40).returncode, 0)
+        blocked = check(self.git(self.root, "rev-parse", "HEAD"))
+        self.assertNotEqual(blocked.returncode, 0)
+        self.assertIn(new, blocked.stderr)
+        self.git(remote, "fetch", str(self.sibling), "main:refs/heads/main")
+        self.assertEqual(check(old_tip).returncode, 0)
+        self.assertEqual(check(self.git(self.root, "rev-parse", "HEAD")).returncode, 0)
+
     def test_reject_unreviewed(self):
         (self.sibling / "file").write_text("dirty")
         self.assertNotEqual(self.pin(), 0)

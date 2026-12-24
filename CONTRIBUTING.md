@@ -170,3 +170,25 @@ python3 ../exim-observer-protocol/tools/pin-siblings.py
 the lock files, tracked links to the old revision and `go.mod`. It refuses a sibling
 with uncommitted changes or one that does not contain the pinned commit. Review
 the listed commits and run the checks before committing the result.
+
+### Verify published pins before pushing a consumer
+
+From the plugin or agent checkout with its sibling checkouts alongside it,
+run the following check on the committed pins. Each sibling's origin must
+point at the repository used by CI. Fetch its main branch if the local
+history lacks the latest remote tip.
+
+```sh
+python3 ../exim-observer-protocol/tools/check-remote-pins.py
+```
+
+Install the same check as a pre-push hook in each consumer with the
+following command if it has no hook. For an existing hook, pass a copy of
+its original standard input and both Git arguments to the checker.
+The hook checks each pushed tip, including tags, and skips deletions.
+It queries the actual remote main branch and fails if a pin cannot be
+verified. Publish the protocol first, then the plugin, then the agent.
+
+```sh
+ln -s "$(realpath ../exim-observer-protocol/tools/check-remote-pins.py)" "$(git rev-parse --git-path hooks/pre-push)"
+```
