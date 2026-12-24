@@ -54,6 +54,8 @@ Repository releases use Semantic Versioning; wire compatibility is tracked separ
 
 ### Fixed
 
+- Reject duplicate or unknown JSON fields and incorrect negotiation array lengths in the Go vector tests.
+
 - Reject reserved message numbers under other names and non-integer field references during registry generation.
 
 - Require EVENT_DETAILS for a present empty details field in Go before and after encoding. Wire bytes are unchanged.

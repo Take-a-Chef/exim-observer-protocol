@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/hex"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"os"
 	"path/filepath"
@@ -12,14 +13,15 @@ import (
 )
 
 type semantic struct {
-	Major, Minor uint8
-	Type         uint16
-	Flags        uint32
-	Sequence     uint64
-	Fields       []struct {
-		ID  uint16
-		Hex string
-	}
+	Major    uint8  `json:"major"`
+	Minor    uint8  `json:"minor"`
+	Type     uint16 `json:"type"`
+	Flags    uint32 `json:"flags"`
+	Sequence uint64 `json:"sequence"`
+	Fields   []struct {
+		ID  uint16 `json:"id"`
+		Hex string `json:"hex"`
+	} `json:"fields"`
 }
 
 func (s semantic) frame(t *testing.T) Frame {
@@ -43,7 +45,9 @@ func TestSharedVectors(t *testing.T) {
 	for _, path := range paths {
 		t.Run(filepath.Base(path), func(t *testing.T) {
 			var v struct {
-				Semantic        semantic
+				Name            string   `json:"name"`
+				ProtocolVersion string   `json:"protocol_version"`
+				Semantic        semantic `json:"semantic"`
 				ExpectedDecoded semantic `json:"expected_decoded"`
 				ExpectedError   Code     `json:"expected_error"`
 				BinaryHex       string   `json:"binary_hex"`
@@ -52,7 +56,7 @@ func TestSharedVectors(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err = json.Unmarshal(meta, &v); err != nil {
+			if err = jsonv2.Unmarshal(meta, &v, jsonv2.RejectUnknownMembers(true)); err != nil {
 				t.Fatal(err)
 			}
 			wire, err := os.ReadFile(path) //nolint:gosec // Paths come only from the repository fixture glob.
@@ -91,19 +95,25 @@ func TestSharedVectors(t *testing.T) {
 
 func TestNegotiation(t *testing.T) {
 	var cases []struct {
-		Name     string
-		A, B     [4]uint8
-		ACaps    uint64 `json:"a_caps"`
-		BCaps    uint64 `json:"b_caps"`
-		Selected [2]uint8
-		Caps     uint64
-		Error    Code
+		Name     string   `json:"name"`
+		A        [4]uint8 `json:"a"`
+		B        [4]uint8 `json:"b"`
+		ACaps    uint64   `json:"a_caps"`
+		BCaps    uint64   `json:"b_caps"`
+		Selected [2]uint8 `json:"selected"`
+		Caps     uint64   `json:"caps"`
+		Error    Code     `json:"error"`
 	}
 	raw, err := os.ReadFile("../testdata/compatibility/negotiation.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = json.Unmarshal(raw, &cases); err != nil {
+	if err = jsonv2.Unmarshal(
+		raw,
+		&cases,
+		jsonv2.RejectUnknownMembers(true),
+		json.FormatByteArrayAsArray(true),
+	); err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range cases {
